@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Alocação de motoristas orientada por risco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Alocação de motoristas orientada por risco</h1>
+    <p>Projeto Integrador · Ciência de Dados · UTFPR</p>
+  </header>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="relatorio.html">Relatório Técnico</a>
+    <a href="arquitetura.html">Arquitetura</a>
+  </nav>
+  <main>
+    <h2>Sobre o projeto</h2>
+    <p>
+      Este projeto combina visão computacional, otimização combinatória e um modelo de
+      linguagem local para apoiar a decisão de alocação de motoristas a rotas,
+      orientada pelo risco comportamental detectado por câmera.
+    </p>
+    <div class="card">
+      <strong>Três módulos integrados:</strong>
+      <ul>
+        <li><strong>Percepção</strong> — CNN que estima um score de risco do motorista (distração/sonolência)</li>
+        <li><strong>Alocação</strong> — OR-Tools (CP-SAT) resolve a atribuição motorista-rota minimizando o risco agregado</li>
+        <li><strong>Explicação</strong> — LLM local (Ollama) traduz a decisão para linguagem natural</li>
+      </ul>
+    </div>
+    <p>Navegue pelo <a href="relatorio.html">Relatório Técnico</a> completo ou veja a <a href="arquitetura.html">arquitetura do sistema</a>.</p>
+  </main>
+  <footer>Projeto Integrador · Programa de Pós-Graduação em Informática · UTFPR</footer>
+</body>
+</html>

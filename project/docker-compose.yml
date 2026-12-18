@@ -1,0 +1,128 @@
+name: project
+
+services:
+
+  seq:
+    image: datalust/seq:latest
+    container_name: seq
+    environment:
+      - ACCEPT_EULA=Y
+      - SEQ_FIRSTRUN_NOAUTHENTICATION=true
+    ports:
+      - "9341:80"
+      - "9342:5341"
+    volumes:
+      - seq_data:/data
+
+  mlflow:
+    build: ./mlflow
+    container_name: mlflow
+    ports:
+      - "9000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "9011:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_AUTH=false
+    volumes:
+      - open_webui_data:/app/backend/data
+    ports:
+      - "9012:8080"
+
+  perception:
+    build: ./services/perception
+    container_name: perception
+    depends_on:
+      - mlflow
+      - seq
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - MLFLOW_UI_URL=http://localhost:9000
+      - SEQ_URL=http://seq:5341
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "9001:8001"
+
+  allocation:
+    build: ./services/allocation
+    container_name: allocation
+    depends_on:
+      - seq
+    environment:
+      - SEQ_URL=http://seq:5341
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "9002:8002"
+
+  explanation:
+    build: ./services/explanation
+    container_name: explanation
+    depends_on:
+      - ollama
+      - seq
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - SEQ_URL=http://seq:5341
+    ports:
+      - "9003:8003"
+
+  api:
+    build: ./services/api
+    container_name: api
+    depends_on:
+      - perception
+      - allocation
+      - explanation
+      - seq
+    environment:
+      - PERCEPTION_URL=http://perception:8001
+      - ALLOCATION_URL=http://allocation:8002
+      - EXPLANATION_URL=http://explanation:8003
+      - SEQ_URL=http://seq:5341
+      - MLFLOW_UI_URL=http://localhost:9000
+    ports:
+      - "9088:8000"
+
+  frontend:
+    build: ./services/frontend
+    container_name: frontend
+    depends_on:
+      - api
+    ports:
+      - "9080:80"
+
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: dozzle
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "9099:8080"
+
+volumes:
+  mlflow_data:
+  ollama_data:
+  seq_data:
+  open_webui_data:

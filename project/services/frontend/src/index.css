@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: slate/petróleo neutro, acento âmbar (frota/logística), semântica de risco separada do acento. */
+:root {
+  --bg: 248 250 252;
+  --surface: 255 255 255;
+  --ink: 15 23 32;
+  --muted: 100 116 139;
+  --accent: 180 118 33;
+  --border: 226 232 240;
+  --good: 22 130 84;
+  --warn: 180 118 33;
+  --critical: 190 54 54;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: 13 18 24;
+    --surface: 21 28 37;
+    --ink: 236 240 245;
+    --muted: 148 163 184;
+    --accent: 217 155 68;
+    --border: 42 52 65;
+    --good: 52 184 128;
+    --warn: 217 155 68;
+    --critical: 232 94 94;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: 13 18 24;
+  --surface: 21 28 37;
+  --ink: 236 240 245;
+  --muted: 148 163 184;
+  --accent: 217 155 68;
+  --border: 42 52 65;
+  --good: 52 184 128;
+  --warn: 217 155 68;
+  --critical: 232 94 94;
+  color-scheme: dark;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

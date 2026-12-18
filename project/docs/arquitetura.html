@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Arquitetura — Alocação de motoristas orientada por risco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Alocação de motoristas orientada por risco</h1>
+    <p>Projeto Integrador · Ciência de Dados · UTFPR</p>
+  </header>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="relatorio.html">Relatório Técnico</a>
+    <a href="arquitetura.html">Arquitetura</a>
+  </nav>
+  <main>
+    <h2>Diagrama de arquitetura</h2>
+    <p>
+      Percepção (CNN) estima o risco, a alocação (OR-Tools) decide, e um LLM local
+      explica a decisão ao gestor. Gerado a partir do código-fonte em
+      <code>diagrams/arquitetura.puml</code> (PlantUML).
+    </p>
+    <img class="diagram" src="img/arquitetura.png" alt="Diagrama de arquitetura do sistema">
+
+    <h2>Componentes</h2>
+    <table>
+      <tr><th>Componente</th><th>Tecnologia</th><th>Responsabilidade</th></tr>
+      <tr><td>API gateway</td><td>Python (FastAPI)</td><td>Orquestra o pipeline percepção → alocação → explicação</td></tr>
+      <tr><td>Percepção</td><td>CNN (PyTorch/TF) + MLflow</td><td>Estima score de risco do motorista a partir de imagem</td></tr>
+      <tr><td>Alocação</td><td>Google OR-Tools (CP-SAT)</td><td>Resolve a atribuição motorista-rota de menor risco</td></tr>
+      <tr><td>Explicação</td><td>Ollama (LLM local)</td><td>Traduz a decisão para linguagem natural</td></tr>
+      <tr><td>MLflow</td><td>MLflow Server</td><td>Tracking de experimentos e model registry</td></tr>
+      <tr><td>Seq</td><td>Seq (Datalust)</td><td>Observabilidade: logs estruturados de todos os módulos</td></tr>
+    </table>
+  </main>
+  <footer>Projeto Integrador · Programa de Pós-Graduação em Informática · UTFPR</footer>
+</body>
+</html>

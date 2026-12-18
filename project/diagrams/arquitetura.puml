@@ -1,0 +1,50 @@
+@startuml arquitetura
+!theme plain
+skinparam componentStyle rectangle
+skinparam backgroundColor #FCFAF7
+skinparam defaultFontName Helvetica
+skinparam ArrowColor #4A5866
+skinparam component {
+  BackgroundColor #EEF0FA
+  BorderColor #5B5BD6
+  FontColor #1B2632
+}
+
+title Alocação de motoristas orientada por risco\nPercepção (CNN) estima o risco, a alocação (OR-Tools) decide, e um LLM local explica a decisão ao gestor
+
+actor "Gestor de frota" as gestor
+
+component "Frontend\n(React)" as frontend
+
+package "API Service" {
+  component "API gateway" as api
+  component "Percepção\n(CNN · score de risco)" as percepcao
+  component "Alocação\n(OR-Tools · CP-SAT)" as alocacao
+  component "Explicação\n(cliente do LLM)" as explicacao
+}
+
+database "Dados\n(imagens de motoristas)" as dados_img
+database "Dados\n(rotas sintéticas)" as dados_rotas
+node "MLflow\n(tracking · model registry)" as mlflow
+node "Ollama\n(LLM local)" as ollama
+node "Seq\n(logs estruturados)" as seq
+
+gestor --> frontend : abre o painel
+frontend --> api : pede alocação do dia (REST)
+api --> percepcao : chama percepção
+percepcao --> dados_img : lê imagens
+percepcao --> mlflow : registra treino
+percepcao --> alocacao : score de risco
+alocacao --> dados_rotas : lê rotas e restrições
+alocacao --> explicacao : alocação sugerida
+explicacao --> ollama : pede explicação
+explicacao --> api : resposta em linguagem natural
+api --> frontend : alocação + explicação (JSON)
+frontend --> gestor : exibe resultado
+
+api ..> seq : logs
+percepcao ..> seq : logs
+alocacao ..> seq : logs
+explicacao ..> seq : logs
+
+@enduml
