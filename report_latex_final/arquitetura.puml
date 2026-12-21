@@ -1,0 +1,65 @@
+@startuml arquitetura
+scale 1.4
+skinparam defaultFontSize 13
+skinparam rectangle {
+  BackgroundColor #F2F2F2
+  BorderColor #666666
+  RoundCorner 15
+}
+skinparam ArrowColor #333333
+skinparam titleFontSize 16
+skinparam note {
+  BackgroundColor #FCF3CF
+  BorderColor #B7950B
+}
+title Arquitetura do Sistema
+
+actor "Gestor\nde Frota" as gestor
+
+package "Frontend" {
+  rectangle "React App\n(porta 9080)" as frontend
+}
+
+gestor -right-> frontend : usa
+
+package "Backend (Docker Compose)" {
+  rectangle "API Gateway\nFastAPI (9088)" as gateway
+  rectangle "Perception\nService\nCNN MobileNetV2\n(9001)" as perception
+  rectangle "Allocation\nService\nOR-Tools CP-SAT\n(9002)" as allocation
+  rectangle "Explanation\nService\nOllama client\n(9003)" as explanation
+
+  gateway -down-> perception : POST\n/predict
+  gateway -down-> allocation : POST\n/allocate
+  gateway -down-> explanation : POST\n/explain
+}
+
+frontend -right-> gateway : REST/JSON
+
+package "Infraestrutura" {
+  database "MLflow\n(9000)" as mlflow
+  rectangle "Seq\nLogging\nestruturado\n(9341)" as seq
+  rectangle "Ollama\nLlama 3.2\n(9011)" as ollama
+}
+
+perception .right.> mlflow : log de métricas\ne versionamento
+perception .down.> seq
+allocation .down.> seq
+explanation .down.> seq
+explanation -right-> ollama : /api/generate
+
+note bottom of seq
+  logs estruturados de
+  todos os serviços
+end note
+
+note bottom of allocation
+  Minimiza risco agregado sujeito
+  a restrições operacionais (CP-SAT)
+end note
+
+note bottom of ollama
+  Inferência em CPU
+  (~45s/explicação)
+end note
+
+@enduml

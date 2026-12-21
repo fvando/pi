@@ -1,0 +1,933 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.13)  20 DEC 2026 19:29
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-02>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\bibindent=\dimen150
+)
+(./sbc-template.sty
+Package: sbc-template 2001/06/09
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/11/24 v6.3a Page Geometry
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
+))
+\Gm@cnth=\count284
+\Gm@cntv=\count285
+\c@Gm@tempcnt=\count286
+\Gm@bindingoffset=\dimen151
+\Gm@wd@mp=\dimen152
+\Gm@odd@mp=\dimen153
+\Gm@even@mp=\dimen154
+\Gm@layoutwidth=\dimen155
+\Gm@layoutheight=\dimen156
+\Gm@layouthoffset=\dimen157
+\Gm@layoutvoffset=\dimen158
+\Gm@dimlist=\toks18
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption2.sty
+Package: caption2 2021/01/20 v2.2i Customising captions (AR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen159
+\captionmargin=\dimen160
+\caption@leftmargin=\dimen161
+\caption@rightmargin=\dimen162
+\caption@width=\dimen163
+\caption@indent=\dimen164
+\caption@parindent=\dimen165
+\caption@hangindent=\dimen166
+Package caption Info: Standard document class detected.
+)
+Package caption2 Info: Running in caption2 v2.0 compatibility mode on input lin
+e 231.
+\captionlinewidth=\dimen167
+\realcaptionwidth=\dimen168
+Package caption2 Info: float package is not loaded on input line 335.
+Package caption2 Info: longtable package is not loaded on input line 352.
+Package caption2 Info: subfigure package is not loaded on input line 445.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+)
+\c@instn=\count287
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box53
+\beforetitleunit=\skip52
+\aftertitleunit=\skip53
+\ttl@plus=\dimen169
+\ttl@minus=\dimen170
+\ttl@toksa=\toks19
+\titlewidth=\dimen171
+\titlewidthlast=\dimen172
+\titlewidthfirst=\dimen173
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen174
+\Gin@req@width=\dimen175
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip54
+\multirow@cntb=\count288
+\multirow@dima=\skip55
+\bigstrutjot=\dimen176
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2026/11/10 v26.16 The multilingual framework for LuaLaTeX, pdfLa
+TeX and XeLaTeX
+\babel@savecnt=\count289
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2100.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2102.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2104.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2105.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2106.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2108.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2133.
+\U@D=\dimen177
+\l@unhyphenated=\language91
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count290
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/locale/invalid/babel-braz
+il.tex)
+
+Package babel Warning: Name 'brazil' is deprecated.
+(babel)                Use 'brazilian' instead.
+(babel)                Reported on input line 4485.
+
+Package babel Info: Importing font and identification data for 'brazil'
+(babel)             from babel-pt-BR.ini. Reported on input line 4485.
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel-portuges/brazilian.ldf
+Language: portuges 2026/01/24 v1.2u Portuguese support from the babel system
+Package babel Info: Hyphen rules for 'brazil' set to \l@portuguese
+(babel)             (\language73). Reported on input line 100.
+Package babel Info: Making " an active character on input line 132.
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks20
+\inpenc@posthook=\toks21
+)
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 2
+2.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-12-02 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count291
+)
+No file main.aux.
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(85.35826pt, 426.79135pt, 85.35826pt)
+* v-part:(T,H,B)=(99.58464pt, 674.33032pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=426.79135pt
+* \textheight=674.33032pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-9.68535pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=44.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count292
+\scratchdimen=\dimen178
+\scratchbox=\box54
+\nofMPsegments=\count293
+\nofMParguments=\count294
+\everyMPshowfont=\toks22
+\MPscratchCnt=\count295
+\MPscratchDim=\dimen179
+\MPnumerator=\count296
+\makeMPintoPDFobject=\count297
+\everyMPtoPDFconversion=\toks23
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/grfext/grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)) (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package babel Info: 'brazil' activates 'portuges' shorthands.
+(babel)             Reported on input line 22.
+Package babel Info: Main language set to 'brazil'.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 24.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 24.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 24.
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 2
+4.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 1 undefined on input line 6
+9.
+
+
+LaTeX Warning: Citation `sheikh2024roadsafety' on page 1 undefined on input lin
+e 72.
+
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 1 undefined on input line 7
+2.
+
+
+LaTeX Warning: Citation `sidorov2021vrp' on page 1 undefined on input line 76.
+
+[1
+
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
+al/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 2 undefined on input l
+ine 81.
+
+
+LaTeX Warning: Citation `sheikh2024roadsafety' on page 2 undefined on input lin
+e 83.
+
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 2 undefined on input line 8
+3.
+
+
+LaTeX Warning: Citation `ortools' on page 2 undefined on input line 84.
+
+
+LaTeX Warning: Citation `sidorov2021vrp' on page 2 undefined on input line 86.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 2 undefined on input line 89.
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 2 undefined on input li
+ne 91.
+
+
+LaTeX Warning: Citation `moreira2025scheduling' on page 2 undefined on input li
+ne 99.
+
+
+LaTeX Warning: Citation `moreira2024allocation' on page 2 undefined on input li
+ne 99.
+
+
+LaTeX Warning: Reference `sec:2' on page 2 undefined on input line 102.
+
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
+21.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 2 undefined on input l
+ine 123.
+
+
+LaTeX Warning: Citation `ortools' on page 2 undefined on input line 126.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 2 undefined on input line 130.
+
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 2 undefined on input li
+ne 131.
+
+
+LaTeX Warning: Reference `sec:2' on page 2 undefined on input line 136.
+
+
+LaTeX Warning: Reference `sec:3' on page 2 undefined on input line 138.
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 2 undefined on input line 139.
+
+
+
+LaTeX Warning: Reference `sec:4' on page 2 undefined on input line 140.
+
+
+LaTeX Warning: Reference `sec:5' on page 2 undefined on input line 141.
+
+[2]
+
+LaTeX Warning: Citation `ortools' on page 3 undefined on input line 173.
+
+
+LaTeX Warning: Citation `sheikh2024roadsafety' on page 3 undefined on input lin
+e 182.
+
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 3 undefined on input line 1
+82.
+
+
+LaTeX Warning: Citation `sidorov2021vrp' on page 3 undefined on input line 184.
+
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 3 undefined on input li
+ne 186.
+
+
+LaTeX Warning: Citation `kratzke2022observability' on page 3 undefined on input
+ line 189.
+
+
+LaTeX Warning: Citation `faseeha2025observability' on page 3 undefined on input
+ line 189.
+
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 3 undefined on input l
+ine 204.
+
+
+Underfull \vbox (badness 4303) has occurred while \output is active []
+
+ [3]
+
+LaTeX Warning: Citation `statefarm2016' on page 4 undefined on input line 206.
+
+
+LaTeX Warning: Citation `drowsinessdataset2023' on page 4 undefined on input li
+ne 208.
+
+
+LaTeX Warning: Citation `driverbehavior2023' on page 4 undefined on input line 
+209.
+
+
+LaTeX Warning: Citation `ortools' on page 4 undefined on input line 210.
+
+
+LaTeX Warning: Citation `cpsatlp2023' on page 4 undefined on input line 210.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 4 undefined on input line 213.
+
+
+
+LaTeX Warning: Citation `kratzke2022observability' on page 4 undefined on input
+ line 219.
+
+
+LaTeX Warning: Citation `faseeha2025observability' on page 4 undefined on input
+ line 219.
+
+
+LaTeX Warning: Reference `fig:arquitetura' on page 4 undefined on input line 22
+9.
+
+<arquitetura.png, id=18, 1157.32375pt x 890.32625pt>
+File: arquitetura.png Graphic file (type png)
+<use arquitetura.png>
+Package pdftex.def Info: arquitetura.png  used on input line 236.
+(pdftex.def)             Requested size: 341.43437pt x 262.65755pt.
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 2
+37.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1phv.fd
+File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
+)
+
+LaTeX Warning: Reference `fig:mlops' on page 4 undefined on input line 241.
+
+<mlops.png, id=19, 2458.18375pt x 600.2425pt>
+File: mlops.png Graphic file (type png)
+<use mlops.png>
+Package pdftex.def Info: mlops.png  used on input line 248.
+(pdftex.def)             Requested size: 362.77525pt x 88.5762pt.
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 4 undefined on input l
+ine 264.
+
+
+LaTeX Warning: Reference `sub:2' on page 4 undefined on input line 276.
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 4 undefined on input line 289.
+
+
+
+LaTeX Warning: Reference `fig:mlops' on page 4 undefined on input line 307.
+
+[4] [5 <./arquitetura.png> <./mlops.png>]
+
+LaTeX Warning: Citation `ortools' on page 6 undefined on input line 312.
+
+
+LaTeX Warning: Citation `cpsatlp2023' on page 6 undefined on input line 312.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 6 undefined on input line 332.
+
+
+[6]
+
+LaTeX Warning: Reference `fig:sequencia' on page 7 undefined on input line 342.
+
+
+<sequencia.png, id=37, 1212.53pt x 866.23625pt>
+File: sequencia.png Graphic file (type png)
+<use sequencia.png>
+Package pdftex.def Info: sequencia.png  used on input line 351.
+(pdftex.def)             Requested size: 264.60855pt x 189.0393pt.
+
+LaTeX Warning: Reference `tab:endpoints' on page 7 undefined on input line 362.
+
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 369.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 369.
+
+Underfull \hbox (badness 10000) in paragraph at lines 373--373
+[]\OT1/ptm/m/n/10 API Ga-teway
+ []
+
+
+Underfull \hbox (badness 7963) in paragraph at lines 373--374
+[]\OT1/ptm/m/n/10 GET /dri-vers, /rou-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 373--374
+\OT1/ptm/m/n/10 tes, /oc-cur-ren-ces;
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 374--377
+[]\OT1/ptm/m/n/10 Lista da-dos si-mu-la-dos; or-ques-tra percep[][]ao $\OMS/cms
+y/m/n/10 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 378--378
+[]\OT1/ptm/m/n/10 Perception
+ []
+
+
+Underfull \hbox (badness 1968) in paragraph at lines 378--378
+[]\OT1/ptm/m/n/10 POST /pre-dict, GET
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 381--381
+[]\OT1/ptm/m/n/10 Allocation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 384--384
+[]\OT1/ptm/m/n/10 Explanation
+ []
+
+
+LaTeX Warning: Reference `sub:api' on page 7 undefined on input line 397.
+
+[7 <./sequencia.png>]
+<dashboard.png, id=43, 2890.8pt x 540.0175pt>
+File: dashboard.png Graphic file (type png)
+<use dashboard.png>
+Package pdftex.def Info: dashboard.png  used on input line 404.
+(pdftex.def)             Requested size: 256.07741pt x 47.83315pt.
+
+
+LaTeX Warning: Reference `fig:dashboard' on page 8 undefined on input line 411.
+
+
+
+LaTeX Warning: Reference `sub:2' on page 8 undefined on input line 412.
+
+<mapa_ocorrencias.png, id=44, 1494.58376pt x 957.5775pt>
+File: mapa_ocorrencias.png Graphic file (type png)
+<use mapa_ocorrencias.png>
+Package pdftex.def Info: mapa_ocorrencias.png  used on input line 419.
+(pdftex.def)             Requested size: 234.73654pt x 150.39552pt.
+
+LaTeX Warning: Reference `fig:mapa' on page 8 undefined on input line 425.
+
+<painel_alocacao.png, id=45, 2494.31876pt x 1105.12875pt>
+File: painel_alocacao.png Graphic file (type png)
+<use painel_alocacao.png>
+Package pdftex.def Info: painel_alocacao.png  used on input line 432.
+(pdftex.def)             Requested size: 256.07741pt x 113.45349pt.
+
+LaTeX Warning: Reference `fig:alocacao' on page 8 undefined on input line 438.
+
+
+LaTeX Warning: Reference `tab:cronograma' on page 8 undefined on input line 449
+.
+
+
+LaTeX Warning: Reference `fig:training-history' on page 8 undefined on input li
+ne 455.
+
+
+LaTeX Warning: Citation `drowsinessdataset2023' on page 8 undefined on input li
+ne 457.
+
+
+LaTeX Warning: Citation `driverbehavior2023' on page 8 undefined on input line 
+463.
+
+[8 <./dashboard.png (PNG copy)> <./mapa_ocorrencias.png (PNG copy)>]
+
+LaTeX Warning: Citation `statefarm2016' on page 9 undefined on input line 477.
+
+
+LaTeX Warning: Reference `fig:mapeamento-classes' on page 9 undefined on input 
+line 482.
+
+
+LaTeX Warning: Citation `drowsinessdataset2023' on page 9 undefined on input li
+ne 494.
+
+<mapeamento_classes.png, id=49, 2446.13875pt x 416.55624pt>
+File: mapeamento_classes.png Graphic file (type png)
+<use mapeamento_classes.png>
+Package pdftex.def Info: mapeamento_classes.png  used on input line 499.
+(pdftex.def)             Requested size: 362.77525pt x 61.7752pt.
+
+LaTeX Warning: Reference `fig:training-history' on page 9 undefined on input li
+ne 512.
+
+
+Underfull \vbox (badness 6380) has occurred while \output is active []
+
+ [9 <./painel_alocacao.png (PNG copy)>]
+<training_history.png, id=53, 570.933pt x 316.5426pt>
+File: training_history.png Graphic file (type png)
+<use training_history.png>
+Package pdftex.def Info: training_history.png  used on input line 522.
+(pdftex.def)             Requested size: 290.21498pt x 160.90811pt.
+
+Underfull \hbox (badness 5771) in paragraph at lines 543--543
+[]\OT1/ptm/m/n/10 Dados sint[]eticos de ro-tas e restri[][]oes;
+ []
+
+
+Underfull \hbox (badness 4479) in paragraph at lines 544--544
+[]\OT1/ptm/m/n/10 Atribui[][]ao motorista-rota re-sol-vida ins-tan-ta-ne-a-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 547--547
+[]\OT1/ptm/m/n/10 Containeriza[][]ao (Doc-ker/Compose);
+ []
+
+
+LaTeX Warning: Reference `fig:dashboard' on page 10 undefined on input line 559
+.
+
+
+LaTeX Warning: Reference `fig:mapa' on page 10 undefined on input line 560.
+
+
+LaTeX Warning: Reference `fig:alocacao' on page 10 undefined on input line 560.
+
+
+
+LaTeX Warning: Citation `statefarm2016' on page 10 undefined on input line 569.
+
+
+
+LaTeX Warning: Reference `fig:training-history' on page 10 undefined on input l
+ine 573.
+
+
+LaTeX Warning: Reference `sub:detalhe-servicos' on page 10 undefined on input l
+ine 579.
+
+
+LaTeX Warning: Reference `fig:mapeamento-classes' on page 10 undefined on input
+ line 588.
+
+
+LaTeX Warning: Reference `sub:2' on page 10 undefined on input line 588.
+
+[10 <./mapeamento_classes.png (PNG copy)> <./training_history.png>]
+
+LaTeX Warning: Reference `fig:alocacao' on page 11 undefined on input line 593.
+
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 11 undefined on input line 601
+.
+
+
+LaTeX Warning: Reference `fig:alocacao' on page 11 undefined on input line 607.
+
+
+
+LaTeX Warning: Reference `fig:sequencia' on page 11 undefined on input line 611
+.
+
+
+LaTeX Warning: Reference `sub:arquitetura' on page 11 undefined on input line 6
+13.
+
+
+LaTeX Warning: Reference `fig:seq' on page 11 undefined on input line 628.
+
+[11]
+<seq_dashboard.png, id=63, 1137.048pt x 512.51476pt>
+File: seq_dashboard.png Graphic file (type png)
+<use seq_dashboard.png>
+Package pdftex.def Info: seq_dashboard.png  used on input line 634.
+(pdftex.def)             Requested size: 307.29028pt x 138.50595pt.
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 12 undefined on input line 643
+.
+
+
+LaTeX Warning: Citation `ortools' on page 12 undefined on input line 645.
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 12 undefined on input l
+ine 646.
+
+
+LaTeX Warning: Reference `fig:dashboard' on page 12 undefined on input line 647
+.
+
+
+LaTeX Warning: Reference `fig:mapa' on page 12 undefined on input line 647.
+
+
+LaTeX Warning: Reference `fig:alocacao' on page 12 undefined on input line 648.
+
+
+
+LaTeX Warning: Reference `sec:canvas' on page 12 undefined on input line 650.
+
+
+LaTeX Warning: Reference `tab:riscos' on page 12 undefined on input line 655.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 666--666
+[]\OT1/ptm/m/n/10 Dataset/dados
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 666--666
+\OT1/ptm/m/n/10 sint[]eticos n[]ao re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 670--670
+[]\OT1/ptm/m/n/10 Classificador com
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 670--670
+\OT1/ptm/m/n/10 de-sem-pe-nho baixo
+ []
+
+
+Underfull \hbox (badness 1635) in paragraph at lines 670--670
+\OT1/ptm/m/n/10 em clas-ses ra-ras (so-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 671--671
+[]\OT1/ptm/m/n/10 Baixa
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 671--671
+\OT1/ptm/m/n/10 (mi-ti-
+ []
+
+
+LaTeX Warning: Reference `sub:2' on page 12 undefined on input line 673.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 671--673
+[]\OT1/ptm/m/n/10 Mitigado com a base State Farm
+ []
+
+
+Underfull \hbox (badness 7256) in paragraph at lines 671--673
+\OT1/ptm/m/n/10 (\OT1/pcr/m/n/10 val[]accuracy = 0,88\OT1/ptm/m/n/10 ); classe 
+so-no-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 674--674
+[]\OT1/ptm/m/n/10 Prazo aper-tado para
+ []
+
+
+Underfull \hbox (badness 2744) in paragraph at lines 674--674
+\OT1/ptm/m/n/10 tr[]es m[]odulos in-te-gra-
+ []
+
+
+Overfull \hbox (10.79099pt too wide) in paragraph at lines 676--677
+[]\OT1/ptm/m/n/10 Confirmado
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 676--677
+\OT1/ptm/m/n/10 (sem
+ []
+
+
+Underfull \hbox (badness 1769) in paragraph at lines 677--679
+\OT1/ptm/m/n/10 45s/explica[][]ao aceit[]avel para pai-nel di[]ario,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 680--680
+[]\OT1/ptm/m/n/10 Complexidade de
+ []
+
+
+Underfull \hbox (badness 3302) in paragraph at lines 680--680
+\OT1/ptm/m/n/10 integra[][]ao en-tre con-
+ []
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 12 undefined on input line 682
+.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 680--682
+[]\OT1/ptm/m/n/10 Docker Com-pose com con-tra-tos sim-ples
+ []
+
+
+LaTeX Warning: Reference `sec:2' on page 12 undefined on input line 683.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 683--683
+[]\OT1/ptm/m/n/10 Incumbentes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 683--683
+\OT1/ptm/m/n/10 (Se[][]ao []) in-te-gra-
+ []
+
+
+Underfull \hbox (badness 6944) in paragraph at lines 684--685
+[]\OT1/ptm/m/n/10 Monitorar con-cor-ren-tes; integra[][]ao di-reta
+ []
+
+
+LaTeX Warning: Reference `sec:2' on page 12 undefined on input line 696.
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 12 undefined on input line 700
+.
+
+
+LaTeX Warning: Reference `sub:2' on page 12 undefined on input line 702.
+
+
+LaTeX Warning: Reference `sub:1' on page 12 undefined on input line 704.
+
+[12 <./seq_dashboard.png>]
+
+LaTeX Warning: Reference `tab:canvas' on page 13 undefined on input line 725.
+
+
+Underfull \hbox (badness 3954) in paragraph at lines 738--741
+[]\OT1/ptm/m/n/10 Alocar mo-to-ris-tas a ro-tas au-to-ma-ti-ca-mente, con-si-de
+-rando o risco de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 757--757
+[]\OT1/ptm/m/n/10 Recursos e
+ []
+
+
+LaTeX Warning: Citation `kratzke2022observability' on page 13 undefined on inpu
+t line 763.
+
+
+LaTeX Warning: Citation `faseeha2025observability' on page 13 undefined on inpu
+t line 763.
+
+No file main.bbl.
+[13] [14] (./main.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-02>
+ ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 5593 strings out of 466879
+ 100469 string characters out of 5401286
+ 542185 words of memory out of 5000000
+ 35071 multiletter control sequences out of 15000+600000
+ 651515 words of font info for 80 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 72i,13n,79p,448b,344s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
+></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></
+usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></us
+r/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/l
+ocal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texl
+ive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026
+/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/ur
+w/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/ut
+mri8a.pfb>
+Output written on main.pdf (14 pages, 1498245 bytes).
+PDF statistics:
+ 131 PDF objects out of 1000 (max. 8388607)
+ 74 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 46 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -4,6 +4,7 @@
 
 \usepackage{graphicx,url}
 \usepackage{multirow}
+\usepackage{placeins}
 
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
@@ -24,26 +25,55 @@ Universidade Tecnol\'ogica Federal do Paran\'a (UTFPR)
 \maketitle
 
 \begin{abstract}
-  This project proposes a decision-support system that combines a computer
-  vision classifier for driver risk (fatigue/distraction), a combinatorial
-  optimization model (OR-Tools CP-SAT) for driver-route assignment, and a
-  locally executed language model (Ollama) that explains the resulting
-  allocation in natural language to a fleet manager. The goal is to close a
-  gap identified in commercial driver-monitoring solutions, which detect and
-  score risk but do not integrate it directly into an explainable allocation
-  decision.
+  Fleet management faces a recurring challenge: deciding which driver
+  serves which route while accounting for fatigue or distraction risk, a
+  factor that directly impacts cost, delivery time, and operational
+  safety. The driver-monitoring market already offers mature solutions for
+  capturing and scoring risk via camera, but none of them integrates that
+  score directly into the allocation decision, which remains manual or
+  based solely on operational criteria. This project proposes, implements,
+  and evaluates a decision-support system that closes that loop,
+  combining three modules: a computer vision classifier for driver risk
+  (fatigue/distraction), a combinatorial optimization model (OR-Tools
+  CP-SAT solver) for driver-route assignment that accounts for that risk,
+  and a locally executed language model (Ollama) that explains the
+  resulting allocation in natural language to a fleet manager. The
+  methodology involved transfer learning on the MobileNetV2 architecture
+  for the classifier, modeling the allocation problem as constraint
+  programming, and integrating the three modules into a containerized
+  prototype with a web interface, tested end-to-end. As a result, the
+  classifier reached a validation accuracy of 0.88 after six training
+  runs, the optimization module resolves the allocation instantaneously,
+  and the explanation layer generates coherent justifications with
+  latency compatible with a daily decision panel, albeit relying on a
+  rough proxy for the drowsy class, a limitation discussed in detail in
+  the text.
 \end{abstract}
 
 \begin{resumo}
-  Este projeto propõe um sistema de apoio à decisão que combina um
-  classificador de risco do motorista baseado em visão computacional
-  (fadiga/distração), um modelo de otimização combinatória (OR-Tools CP-SAT)
-  para a alocação motorista-rota, e um modelo de linguagem executado
-  localmente (Ollama) que explica a alocação resultante em linguagem natural
-  para o gestor de frota. O objetivo é fechar uma lacuna identificada nas
-  soluções comerciais de monitoramento de motorista, que detectam e pontuam
-  o risco, mas não o integram diretamente a uma decisão de alocação
-  explicável.
+  A gestão de frotas de transporte enfrenta um desafio recorrente: decidir
+  qual motorista atende qual rota considerando o risco de fadiga ou
+  distração, fator que impacta diretamente custo, prazo e segurança da
+  operação. O mercado de monitoramento de motorista já oferece soluções
+  maduras de captação e pontuação de risco por câmera, mas nenhuma delas
+  integra esse escore diretamente na decisão de alocação, que permanece
+  manual ou baseada apenas em critérios operacionais. Este projeto propõe,
+  implementa e avalia um sistema de apoio à decisão que fecha esse ciclo,
+  combinando três módulos: um classificador de risco do motorista baseado
+  em visão computacional (fadiga/distração), um modelo de otimização
+  combinatória (solver CP-SAT da biblioteca OR-Tools) para a alocação
+  motorista-rota considerando esse risco, e um modelo de linguagem
+  executado localmente (Ollama) que explica a alocação resultante em
+  linguagem natural para o gestor de frota. A metodologia envolveu
+  transfer learning sobre a arquitetura MobileNetV2 para o classificador,
+  modelagem do problema de alocação como programação por restrições, e
+  integração dos três módulos em um protótipo containerizado com interface
+  web, testado de ponta a ponta. Como resultado, o classificador atingiu
+  acurácia de validação de 0,88 após seis execuções de treino, o módulo de
+  otimização resolve a alocação de forma instantânea, e a camada de
+  explicação gera justificativas coerentes com latência compatível com um
+  painel de decisão diária, ainda que apoiada em um proxy aproximado para a
+  classe sonolento, limitação discutida em detalhe no texto.
 \end{resumo}
 
 
@@ -73,15 +103,13 @@ elnabi2024fatigue}. This score feeds a second combinatorial optimization
 module, based on the OR-Tools library \cite{ortools}, which solves the
 driver-route assignment problem -- a particular case of the vehicle
 routing and allocation problems widely studied in the operations
-research literature \cite{sidorov2021vrp} -- minimizing the aggregate
-risk of the operation subject to operational constraints (distance,
-schedule, load criticality, maximum risk allowed per route). A third
-module, based on a language model executed locally via Ollama
-\cite{llama3herd2024}, translates the resulting allocation and its
-criteria into natural-language explanations for the operation's manager,
-following the approach of using LLMs to narrate algorithmic decisions in
-natural language proposed in the explainable AI literature
-\cite{martens2025xaistories}.
+research literature \cite{sidorov2021vrp} -- guaranteeing each driver
+one route and minimizing aggregate risk via a cost function weighing
+distance and load criticality. A third module, based on a locally
+executed language model via Ollama \cite{llama3herd2024}, translates
+the resulting allocation into natural-language explanations for the
+manager, following the explainable AI literature on narrating
+algorithmic decisions \cite{martens2025xaistories}.
 
 \subsection{Rationale}
 \label{sub:justificativa}
@@ -115,8 +143,9 @@ explainable to the fleet manager. The specific objectives are:
   \cite{sandler2018mobilenetv2};
   \item model and solve the driver-route assignment problem as a
   combinatorial optimization problem, via OR-Tools CP-SAT
-  \cite{ortools}, minimizing the aggregate risk of the operation subject
-  to operational constraints;
+  \cite{ortools}, with the constraint of one route per driver and
+  minimizing aggregate risk via a cost function that weighs distance
+  and route criticality;
   \item generate natural-language explanations for the resulting
   allocation, by means of a locally executed language model
   \cite{llama3herd2024}, following the narrative-based explainable AI
@@ -125,12 +154,6 @@ explainable to the fleet manager. The specific objectives are:
   explanation) into a demonstrable, containerized prototype accessible
   through a web interface.
 \end{itemize}
-
-The text is organized as follows: Section~\ref{sec:2} presents the main
-competitors and the identified market gap; Section~\ref{sec:3} describes
-the methodology and work plan; Section~\ref{sec:4} presents the expected
-results; finally, Section~\ref{sec:5} presents the identified risks and
-their mitigation plan.
 
 \section{Main Competitors}
 \label{sec:2}
@@ -159,8 +182,8 @@ driver-route allocation in an explainable way. In general, the risk
 score serves coaching purposes, real-time alerts, or compliance reports
 -- the decision of which driver goes to which route remains manual or
 based purely on operational criteria. The differentiator of this project
-is closing that loop: using the risk score as a constraint/cost within
-the optimization problem itself \cite{ortools} and explaining the
+is closing that loop: incorporating the behavioral risk score into the
+optimization problem's cost function \cite{ortools} and explaining the
 resulting decision in natural language to the manager.
 
 \subsection{Related work (academic literature)}
@@ -197,7 +220,7 @@ literature as isolated problems.
   \cite{drowsinessdataset2023} and \textit{Driver Behavior Dataset v1}
   \cite{driverbehavior2023} datasets, used in the initial training
   executions;
-  \item Google OR-Tools (CP-SAT solver) \cite{ortools}, for the
+  \item Google OR-Tools (CP-SAT solver) \cite{ortools, cpsatlp2023}, for the
   driver-route allocation optimization module;
   \item Ollama, for local execution of the Llama 3.2 language model
   \cite{llama3herd2024}, responsible for the explanation layer;
@@ -225,7 +248,7 @@ Docker Compose.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.62\textwidth]{arquitetura.png}
+\includegraphics[width=0.55\textwidth]{arquitetura_en.png}
 \caption{System architecture}
 \label{fig:arquitetura}
 \end{figure}
@@ -237,7 +260,7 @@ layer.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.55\textwidth]{mlops.png}
+\includegraphics[width=0.7\textwidth]{mlops_en.png}
 \caption{Risk classifier MLOps pipeline}
 \label{fig:mlops}
 \end{figure}
@@ -275,7 +298,15 @@ transfer learning -- reducing training cost and the required dataset
 size, at the cost of lower representational capacity than full
 fine-tuning; this is also the most likely reason behind the need for a
 larger dataset (State Farm) to reach a consistent validation accuracy,
-observed in Section~\ref{sec:avaliacao}. The \texttt{riskScore}
+observed in Section~\ref{sec:avaliacao}. Training uses Adam
+($\textrm{lr}=0.001$), batch size 16, cross-entropy loss, and a random
+80\%/20\% train/validation split (\texttt{random\_split}) redone every
+run, with no independent holdout set -- \texttt{val\_accuracy} measures
+validation performance, not generalization. The split is by image
+(\texttt{ImageFolder}), not by driver, so the same driver may appear
+in both sets, favoring learning individual features over generalizing
+behaviors; a driver-identity split plus an independent test set is
+future work. The \texttt{riskScore}
 is $1 - P(\textrm{normal})$, the complementary probability of the
 ``normal'' class in the network's \textit{softmax}. Without a trained
 checkpoint at \texttt{MODEL\_PATH} (before the first training run), the
@@ -289,7 +320,7 @@ a trained \texttt{model.pt} is published to the MLOps pipeline
 \paragraph{Allocation Service (optimization).}
 The service solves, via \texttt{POST /allocate}, a driver-route
 assignment problem formulated as constraint programming with Google
-OR-Tools' CP-SAT solver \cite{ortools}. For each pair (driver $i$, route
+OR-Tools' CP-SAT solver \cite{ortools, cpsatlp2023}. For each pair (driver $i$, route
 $j$) a binary variable $x_{ij} \in \{0,1\}$ is defined; the constraints
 guarantee each driver receives exactly one route
 ($\sum_j x_{ij} = 1$) and each route receives at most one driver
@@ -349,16 +380,14 @@ of each running service.
 \centering
 \caption{Main API endpoints (OpenAPI/Swagger)}
 \footnotesize
-\begin{tabular}{|p{1.8cm}|p{2.6cm}|p{8.3cm}|}
+\begin{tabular}{|p{2.3cm}|p{3.2cm}|p{7.2cm}|}
 \hline
 \textbf{Service} & \textbf{Method/Route} & \textbf{Description} \\
 \hline
-\multirow{3}{2.0cm}{API Gateway (9088)}
- & GET /drivers, /routes, /occurrences & Lists drivers, routes, and
-simulated risk occurrences \\ \cline{2-3}
- & POST /allocate & Orchestrates perception $\rightarrow$ optimization
-$\rightarrow$ explanation \\ \cline{2-3}
- & GET /model-status & Perception model status and metrics via MLflow \\
+API Gateway (9088) & GET /drivers, /routes, /occurrences; POST /allocate;
+GET /model-status & Lists simulated data; orchestrates perception
+$\rightarrow$ optimization $\rightarrow$ explanation; status/metrics via
+MLflow \\
 \hline
 Perception (9001) & POST /predict, GET /status & Driver risk
 score/category; loaded model status \\
@@ -429,9 +458,11 @@ allocation logic for the fleet manager in natural language.
 \subsection{Project steps}
 \label{sub:2}
 
-Table~\ref{tab:cronograma} presents the planned steps, their schedule in
-weeks, and the actual status of each at the time this report was
-written. The risk classifier (perception module) training pipeline was
+Since the prototype is already integrated and functional end-to-end at
+the time this report was written, Table~\ref{tab:cronograma} presents
+the steps executed and the concrete result obtained in each, rather than
+a forward-looking planning schedule. The risk classifier (perception
+module) training pipeline was
 executed a total of 6 times throughout development, generating 6
 successive versions in the MLflow Model Registry
 (Figure~\ref{fig:training-history}), across three distinct data stages.
@@ -476,7 +507,7 @@ would be preferable in a more rigorous validation.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{mapeamento_classes.png}
+\includegraphics[width=0.85\textwidth]{mapeamento_classes_en.png}
 \caption{Mapping of the State Farm's 10 original classes (\texttt{c0}
 through \texttt{c9}) to the project's 3 risk classes, highlighting in
 red the rough-proxy mapping used for the drowsy class, in the absence
@@ -484,8 +515,8 @@ of a native drowsiness label in the original dataset}
 \label{fig:mapeamento-classes}
 \end{figure}
 
-Even so, the much larger data volume enabled a substantial improvement:
-the 6th execution reached \texttt{val\_accuracy = 0.88} and
+Even so, adopting the new, larger dataset was associated with a
+substantial improvement: the 6th execution reached \texttt{val\_accuracy = 0.88} and
 \texttt{train\_loss = 0.43}, a result that was consistent when repeated
 (two additional executions on the same dataset, not shown in
 Figure~\ref{fig:training-history} since they registered equivalent
@@ -509,28 +540,23 @@ dataset (versions 4--5) and, finally, to the balanced State Farm subset
 
 \begin{table}[ht]
 \centering
-\caption{Project steps, schedule, and status}
+\caption{Steps executed and result obtained}
 \footnotesize
-\begin{tabular}{|p{5.8cm}|c|p{3.6cm}|}
+\begin{tabular}{|p{6.3cm}|p{7.3cm}|}
 \hline
-\textbf{Step} & \textbf{Week(s)} & \textbf{Status} \\
+\textbf{Step} & \textbf{Result} \\
 \hline
-Survey and preparation of the image dataset & 1 & Done (3 datasets: 104 +
-346 + 2696 images, 3 classes covered, see State Farm mapping caveat)
-\\ \hline
-Training the risk classifier (CNN) & 2-3 & Done, best result with the
-State Farm dataset (val\_accuracy 0.88) \\ \hline
-Generating synthetic route and constraint data & 2-3 & Done \\ \hline
-Implementing the optimization module (OR-Tools) & 4-5 & Done \\ \hline
-Integrating the explanation module via local LLM (Ollama) & 6-7 &
-Done \\ \hline
-Developing the interface (React) & 5-7 & Done \\ \hline
-Containerizing the modules in Docker and orchestrating via Docker
-Compose & 7-8 & Done \\ \hline
-Integrated pipeline evaluation (perception $\rightarrow$ optimization
-$\rightarrow$ explanation) & 7-8 & Done (with trained CNN as proof of
-concept) \\ \hline
-Writing the final report & 8 & Done \\
+Survey/preparation of the image dataset & 104+346+2696 images, across 3
+data stages (see State Farm mapping caveat) \\ \hline
+Training the risk classifier (CNN) & val\_accuracy = 0.88 (State Farm
+dataset, 6 training runs) \\ \hline
+Synthetic route/constraint data; optimization module (OR-Tools) &
+Driver-route assignment solved instantaneously (CP-SAT) \\ \hline
+Explanation via local LLM (Ollama); interface (React) & Explanations
+generated in ~45\,s/allocation; functional web panel \\ \hline
+Containerization (Docker/Compose); integrated pipeline evaluation &
+Perception $\rightarrow$ optimization $\rightarrow$ explanation flow
+validated end-to-end \\
 \hline
 \end{tabular}
 \label{tab:cronograma}
@@ -552,10 +578,18 @@ distinguishing what is already validated from what remains future work.
   State Farm Distracted Driver Detection dataset \cite{statefarm2016},
   covering the project's 3 risk classes (normal, distracted, drowsy),
   with \texttt{train\_loss = 0.43} and \texttt{val\_accuracy = 0.88}
-  after 15 training epochs. Figure~\ref{fig:training-history} shows the evolution of these
-  metrics: moving from 346 to 2696 images (executions 5 to 6) raised
-  validation accuracy from 0.61 to 0.88, confirming that data volume,
-  more than epoch count, was the main limiting factor. The
+  after 15 epochs (Adam, $\textrm{lr}=0.001$, batch size 16). Since the
+  80\%/20\% split (Section~\ref{sub:detalhe-servicos}) is randomly
+  resampled every run with no independent holdout set,
+  \texttt{val\_accuracy} reflects validation performance, not
+  necessarily generalization to a different distribution (cameras,
+  lighting, drivers outside State Farm).
+  Figure~\ref{fig:training-history} shows the evolution of these
+  metrics: the transition to a larger dataset (executions 5 to 6) was
+  associated with an increase in validation accuracy from 0.61 to
+  0.88. However, since the datasets differ in distribution and in the
+  class mapping used, this improvement cannot be attributed exclusively
+  to the increase in image volume. The
   methodological caveat about the class mapping (rough proxy for
   drowsy, Figure~\ref{fig:mapeamento-classes} in Section~\ref{sub:2})
   remains valid. Validation with real drowsiness labels and the full
@@ -607,30 +641,20 @@ View''), with real events from the four backend services}
 \label{fig:seq}
 \end{figure}
 
-\section{Expected Results}
+\section{Contributions and Deliverables}
 \label{sec:4}
 
-\begin{itemize}
-  \item A driver state (risk) classifier trained via transfer learning
-  on MobileNetV2, with \texttt{val\_accuracy = 0.88} on the State Farm
-  dataset \cite{statefarm2016} (Section~\ref{sec:avaliacao}). Training
-  on the full dataset (about 22,000 images) and with real drowsiness
-  labels remains future work.
-  \item An optimization model (OR-Tools CP-SAT \cite{ortools}), already
-  implemented, functional, and validated on the scenario described in
-  Section~\ref{sec:avaliacao}.
-  \item A natural-language explanation layer (local LLM via Ollama),
-  aligned with the explainable AI literature
-  \cite{martens2025xaistories}, with the latency and coherence
-  limitations discussed in Section~\ref{sec:avaliacao}.
-  \item A demonstrable and functional prototype
-  (Figures~\ref{fig:dashboard}, \ref{fig:mapa}, and
-  \ref{fig:alocacao}), containerized in Docker, demonstrating
-  end-to-end integration already in use in place of the initial
-  heuristic.
-  \item Potential application in logistics operations with existing
-  driver-monitoring infrastructure.
-\end{itemize}
+Based on the results in Section~\ref{sec:avaliacao}, the project's
+deliverables are: the risk classifier (Perception Service), already
+replacing the initial heuristic; the combinatorial optimization module
+(OR-Tools CP-SAT \cite{ortools}), validated end-to-end; the
+natural-language explanation layer via local LLM (Ollama), aligned with
+the explainable AI literature \cite{martens2025xaistories}; and the
+demonstrable, functional prototype (Figures~\ref{fig:dashboard},
+\ref{fig:mapa}, and \ref{fig:alocacao}), containerized in Docker, with
+potential application in logistics operations with existing
+driver-monitoring infrastructure (Canvas submitted as a separate
+attachment).
 
 \section{Risks and Mitigation Plan}
 \label{sec:5}
@@ -642,107 +666,62 @@ their respective mitigation plan.
 \centering
 \caption{Risks and mitigation plan}
 \footnotesize
-\begin{tabular}{|p{3.0cm}|p{1.5cm}|p{1.2cm}|p{5.7cm}|}
+\begin{tabular}{|p{3.1cm}|p{1.7cm}|p{1.2cm}|p{6.4cm}|}
 \hline
-\textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation} \\
+\textbf{Risk} & \textbf{Prob.} & \textbf{Imp.} & \textbf{Mitigation} \\
 \hline
-Public dataset not reflecting the operation's real scenario & High &
-Medium & Make explicit that this is a proof of concept; discuss a path
-toward real data in the future \\ \hline
-Synthetic allocation data not being realistic & Medium & Medium & Base
-distributions on known logistics literature/benchmarks \\
-\hline
-Computer vision classifier underperforming on rare classes (e.g.,
-severe drowsiness) & Low (mitigated) & Medium & Mitigated by training on
-the State Farm dataset (2696 images, \texttt{val\_accuracy = 0.88}); the
-drowsy class still uses a rough proxy (Section~\ref{sub:2}), to be
-replaced by real labels in future work \\ \hline
+Public/synthetic dataset not reflecting the real operation & High &
+Medium & State explicitly this is a proof of concept \\ \hline
+Classifier underperforming on rare classes (severe drowsiness) &
+Medium (partial) & Medium & Model reached
+\texttt{val\_accuracy = 0.88}; per-class and real-label validation
+(Section~\ref{sub:2}) remain future work \\ \hline
 Tight deadline for three integrated modules & High & High & Prioritize
-simple end-to-end functioning of each module before refining \\ \hline
-Local model via Ollama not running at acceptable performance on
-available hardware & Confirmed (no-GPU environment) & Medium & Use a
-small model (Llama 3.2 3B); the observed latency of approximately 45s
-per explanation on CPU is acceptable for the use case (daily decision
-panel), but required increasing network \textit{timeouts} between
-services; revisit with a dedicated GPU if the product evolves toward
-real-time use \\ \hline
-Integration complexity between containers (API, Ollama, MLflow, Seq) &
-Medium & Low & Use Docker Compose with simple contracts (REST/JSON)
-between services; structured logging integration with Seq already
-implemented and validated (see Section~\ref{sec:avaliacao}) \\
+simple end-to-end functioning first \\ \hline
+Ollama not performing acceptably on available hardware & Occurred
+(no-GPU) & Medium & Small model (Llama 3.2 3B); ~45s/explanation
+acceptable for a daily panel \\ \hline
+Integration complexity between containers & Medium & Low & Docker
+Compose with simple REST/JSON contracts; Seq logging validated
+(Section~\ref{sec:avaliacao}) \\ \hline
+Incumbents integrating risk into allocation (Section~\ref{sec:2}) & Low
+& High & Monitor competitor launches; direct integration remains a
+differentiator for now \\
 \hline
 \end{tabular}
 \label{tab:riscos}
 \end{table}
 
+\FloatBarrier
+\section{Conclusion}
+\label{sec:conclusion}
+
+This project demonstrated, in a working end-to-end prototype, the
+feasibility of closing the loop between driver risk perception and
+driver-route allocation -- a gap in the risk monitoring market
+(Section~\ref{sec:2}), where the risk score stays isolated in alerts
+and compliance reports rather than feeding operational planning. The
+risk classifier, CP-SAT optimization and natural-language explanation
+were integrated and tested together, with measured results
+(Section~\ref{sec:avaliacao}) confirming technical viability, with
+explicit limitations -- the drowsy-class proxy (Section~\ref{sub:2})
+and the lack of a holdout test set independent from validation
+(Section~\ref{sub:detalhe-servicos}) -- both flagged as future work.
+In the survey conducted, no commercial solution was found documenting
+integration of a behavioral risk score into a driver-route allocation
+optimization model paired with natural-language justifications -- a
+differentiator within this survey's scope.
+
 \section{Links}
 
 \begin{itemize}
-    \item Presentation video link: http://
+    \item Presentation video link: \url{https://drive.google.com/file/d/1_93yY14oVrwfT3pS-IfD1Ic_XCQyNRRf/view?usp=sharing}
 
-    \item Link to pilot project data (code, datasets): http://
+    \item Link to pilot project data (code, datasets): \url{https://github.com/fvando/pi}
 
 \end{itemize}
 
-\appendix
-
-\section{Canvas (Business Model Canvas)}
-\label{sec:canvas}
-
-Table~\ref{tab:canvas} presents the project's Business Model Canvas,
-summarizing the value proposition, customer segments, and other blocks
-of the proposed business model.
-
-\begin{table}[ht]
-\centering
-\caption{Project Business Model Canvas}
-\footnotesize
-\begin{tabular}{|p{2.6cm}|p{11.0cm}|}
-\hline
-\textbf{Block} & \textbf{Content} \\
-\hline
-Value Proposition &
-Automatically allocate drivers to routes, considering the
-fatigue/distraction risk estimated by computer vision, with the
-decision explained in natural language to the manager -- an auditable
-process, not a ``black box.'' \\ \hline
-Customer Segments &
-Freight/logistics companies with medium/large fleets that already have
-(or deploy) driver-facing cameras; fleet managers; initial pilot
-client: Ottimizia itself or one of its clients. \\ \hline
-Channels &
-Direct/consultative sales to logistics companies (B2B); integration as
-an additional module in existing fleet management platforms
-(partnerships with telemetry/camera vendors). \\ \hline
-Customer Relationships &
-Dedicated technical support during deployment (routes, constraints,
-model calibration); periodic tracking of aggregate risk and accidents
-avoided as proof of value. \\ \hline
-Revenue Streams &
-Subscription licensing (SaaS) per monitored vehicle/driver per month;
-premium customization tier; possible initial deployment fee. \\ \hline
-Key Resources &
-Versioned computer vision model (MLflow); optimization engine
-(OR-Tools); local LLM (Ollama), avoiding dependency on external APIs and
-privacy risks with sensitive driver data. \\ \hline
-Key Activities &
-Continuous training of the risk classifier; maintenance of the
-allocation engine; validation of LLM explanations; integration with
-clients' telemetry/camera systems; pipeline observability (Seq)
-\cite{kratzke2022observability, faseeha2025observability}. \\ \hline
-Key Partnerships &
-Camera/telemetry vendors (image source); logistics companies for real
-data (replacing the public dataset); academic partnerships (UTFPR). \\
-\hline
-Cost Structure &
-Hosting infrastructure (or on-premises, as in this prototype, via
-Docker); computational cost of training and retraining the computer
-vision model; software maintenance and evolution; customer support. \\
-\hline
-\end{tabular}
-\label{tab:canvas}
-\end{table}
-
+\FloatBarrier
 \bibliographystyle{sbc}
 \bibliography{sbc-template}
 

@@ -1,0 +1,175 @@
+/// 1. ABERTURA
+
+Olá, meu nome é Francisco Vando Carneiro Moreira,
+aluno da Especialização em Ciência de Dados da UTFPR.
+
+Imagine um gestor de frota que precisa decidir,
+todo dia,
+qual dos motoristas disponíveis
+vai para a rota mais longa e mais crítica da noite.
+
+Hoje essa decisão é manual,
+baseada em disponibilidade e localização
+— sem considerar se aquele motorista
+está cansado ou distraído naquele momento.
+
+Meu projeto integrador resolve exatamente esse problema:
+"Alocação de Motoristas a Rotas Orientada por Risco:
+Combinando Visão Computacional e Otimização Combinatória".
+
+É um sistema de apoio à decisão com três peças que se encaixam:
+
+primeiro, uma rede neural analisa uma foto do motorista
+e devolve um placar de risco de zero a um
+— quanto mais perto de um, maior o risco de fadiga ou distração;
+
+segundo, um otimizador usa esse placar
+para decidir qual motorista vai para qual rota,
+evitando colocar motorista de risco alto
+em rota longa ou crítica;
+
+terceiro, um modelo de linguagem local
+explica essa decisão em português simples
+para o gestor de frota.
+
+
+/// 2. PROBLEMA E DIFERENCIAL DE MERCADO
+
+O mercado de monitoramento de motorista
+já é consolidado
+— Mobileye, Seeing Machines, Lytx, Samsara, Netradyne, Motive,
+entre outros.
+
+Todos eles são bons em uma coisa:
+captar a câmera, calcular o risco,
+e mostrar isso em um relatório ou em um alerta
+para o próprio motorista.
+
+Mas nenhum deles faz a ponte seguinte:
+usar esse risco já calculado
+para decidir, automaticamente,
+qual motorista deveria ir para qual rota.
+
+Essa decisão de alocação
+continua sendo feita à parte,
+manualmente, por critério de disponibilidade.
+
+É exatamente essa ponte que meu projeto constrói:
+pega o risco que a câmera já enxerga,
+e usa como dado de entrada
+de um problema de otimização
+que decide a escala completa da frota,
+já considerando esse risco.
+
+
+/// 3. COMO FUNCIONA, NA PRÁTICA
+
+O sistema tem três serviços rodando em contêineres Docker.
+
+O serviço de percepção recebe a foto do motorista
+e devolve um número de zero a um
+— por exemplo, zero vírgula oito
+para um motorista com sinais de sonolência.
+
+O serviço de otimização, usando o solver CP-SAT da Google,
+cruza esse número com a criticidade de cada rota
+e decide a escala completa
+que minimiza o risco total da operação,
+em menos de um segundo.
+
+O serviço de explicação
+pega essa decisão
+e escreve, em português,
+por que o motorista X foi para a rota Y
+e não para a rota Z.
+
+Um API Gateway organiza essas três chamadas,
+e uma interface web em React
+mostra tudo isso para o gestor de frota.
+
+
+/// 4. DEMO AO VIVO — a parte mais importante
+
+Vamos ver isso funcionando de verdade,
+não só descrito em slide.
+
+Aqui no painel principal,
+veja o card do motorista com risco mais alto do dia
+— ele tem uma pontuação acima de zero vírgula sete,
+calculada pela CNN treinada,
+que está na versão nove no MLflow,
+com oitenta e oito por cento de acurácia de validação.
+
+Este mapa mostra onde essas ocorrências de risco
+aconteceram nos últimos sete dias
+— útil para o gestor enxergar
+se há um padrão geográfico.
+
+Agora vou disparar uma alocação real:
+cinco motoristas, cinco rotas.
+
+O sistema está rodando o CP-SAT agora
+— pronto, decisão tomada instantaneamente.
+
+Veja aqui a tabela:
+o motorista com risco zero vírgula oito
+foi colocado na rota mais curta e menos crítica;
+o motorista com risco mais baixo
+pegou a rota mais longa.
+
+E abaixo, a explicação gerada pelo modelo local, o Ollama,
+em português, sem internet, direto na minha máquina,
+levando cerca de quarenta e cinco segundos
+para escrever esse parágrafo.
+
+
+/// 5. RESULTADOS, COM TRANSPARÊNCIA
+
+Sobre a maturidade de cada parte:
+
+o classificador de risco passou por seis treinos.
+Os três primeiros, com poucas imagens,
+só serviram para estabilizar o pipeline.
+
+O salto de qualidade veio
+quando treinei com quase dois mil e setecentas imagens
+da base pública State Farm,
+chegando aos oitenta e oito por cento
+de acurácia de validação que mostrei na demo.
+
+Preciso ser transparente sobre uma limitação:
+essa base não tem uma classe de "motorista sonolento" de verdade.
+
+Usei, como aproximação,
+duas categorias de distração prolongada
+— mexer no banco de trás, mexer no cabelo —
+como um substituto para sonolência.
+
+Isso está documentado no relatório
+como limitação explícita,
+e treinar com rótulos reais de sonolência
+é o próximo passo.
+
+Já a otimização, a explicação,
+e a interface que vocês acabaram de ver
+estão implementadas e funcionando de ponta a ponta
+— não é só arquitetura no papel.
+
+
+/// 6. MODELO DE NEGÓCIO E ENCERRAMENTO
+
+A proposta de negócio é um SaaS,
+cobrado por motorista monitorado por mês,
+vendido para empresas de logística
+que já têm, ou estão implantando,
+câmeras voltadas para o motorista
+— eu não compito com quem fabrica a câmera,
+uso o dado que ela já gera
+para entregar a decisão de alocação que falta hoje.
+
+O cliente-piloto inicial está no ecossistema
+onde já atuo profissionalmente.
+
+Com isso encerro a apresentação.
+
+Obrigado.

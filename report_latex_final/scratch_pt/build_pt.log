@@ -1,0 +1,547 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-02>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size12.clo))
+(./sbc-template.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption2.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/times.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/titlesec/titlesec.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/locale/invalid/babel-braz
+il.tex)
+
+Package babel Warning: Name 'brazil' is deprecated.
+(babel)                Use 'brazilian' instead.
+(babel)                Reported on input line 4485.
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel-portuges/brazilian.ldf))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file main.aux.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/grfext/grfext.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty))
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 1 undefined on input line 6
+9.
+
+
+LaTeX Warning: Citation `sheikh2024roadsafety' on page 1 undefined on input lin
+e 72.
+
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 1 undefined on input line 7
+2.
+
+
+LaTeX Warning: Citation `sidorov2021vrp' on page 1 undefined on input line 76.
+
+[1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
+ocal/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 2 undefined on input l
+ine 81.
+
+
+LaTeX Warning: Citation `sheikh2024roadsafety' on page 2 undefined on input lin
+e 83.
+
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 2 undefined on input line 8
+3.
+
+
+LaTeX Warning: Citation `ortools' on page 2 undefined on input line 84.
+
+
+LaTeX Warning: Citation `sidorov2021vrp' on page 2 undefined on input line 86.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 2 undefined on input line 89.
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 2 undefined on input li
+ne 91.
+
+
+LaTeX Warning: Citation `moreira2025scheduling' on page 2 undefined on input li
+ne 99.
+
+
+LaTeX Warning: Citation `moreira2024allocation' on page 2 undefined on input li
+ne 99.
+
+
+LaTeX Warning: Reference `sec:2' on page 2 undefined on input line 102.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 2 undefined on input l
+ine 123.
+
+
+LaTeX Warning: Citation `ortools' on page 2 undefined on input line 126.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 2 undefined on input line 130.
+
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 2 undefined on input li
+ne 131.
+
+
+LaTeX Warning: Reference `sec:2' on page 2 undefined on input line 136.
+
+
+LaTeX Warning: Reference `sec:3' on page 2 undefined on input line 138.
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 2 undefined on input line 139.
+
+
+
+LaTeX Warning: Reference `sec:4' on page 2 undefined on input line 140.
+
+
+LaTeX Warning: Reference `sec:5' on page 2 undefined on input line 141.
+
+[2]
+
+LaTeX Warning: Citation `ortools' on page 3 undefined on input line 173.
+
+
+LaTeX Warning: Citation `sheikh2024roadsafety' on page 3 undefined on input lin
+e 182.
+
+
+LaTeX Warning: Citation `elnabi2024fatigue' on page 3 undefined on input line 1
+82.
+
+
+LaTeX Warning: Citation `sidorov2021vrp' on page 3 undefined on input line 184.
+
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 3 undefined on input li
+ne 186.
+
+
+LaTeX Warning: Citation `kratzke2022observability' on page 3 undefined on input
+ line 189.
+
+
+LaTeX Warning: Citation `faseeha2025observability' on page 3 undefined on input
+ line 189.
+
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 3 undefined on input l
+ine 204.
+
+
+Underfull \vbox (badness 4303) has occurred while \output is active [3]
+
+LaTeX Warning: Citation `statefarm2016' on page 4 undefined on input line 206.
+
+
+LaTeX Warning: Citation `drowsinessdataset2023' on page 4 undefined on input li
+ne 208.
+
+
+LaTeX Warning: Citation `driverbehavior2023' on page 4 undefined on input line 
+209.
+
+
+LaTeX Warning: Citation `ortools' on page 4 undefined on input line 210.
+
+
+LaTeX Warning: Citation `cpsatlp2023' on page 4 undefined on input line 210.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 4 undefined on input line 213.
+
+
+
+LaTeX Warning: Citation `kratzke2022observability' on page 4 undefined on input
+ line 219.
+
+
+LaTeX Warning: Citation `faseeha2025observability' on page 4 undefined on input
+ line 219.
+
+
+LaTeX Warning: Reference `fig:arquitetura' on page 4 undefined on input line 22
+9.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1phv.fd)
+
+LaTeX Warning: Reference `fig:mlops' on page 4 undefined on input line 241.
+
+
+LaTeX Warning: Citation `sandler2018mobilenetv2' on page 4 undefined on input l
+ine 264.
+
+
+LaTeX Warning: Reference `sub:2' on page 4 undefined on input line 276.
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 4 undefined on input line 289.
+
+
+
+LaTeX Warning: Reference `fig:mlops' on page 4 undefined on input line 307.
+
+[4] [5 <./arquitetura.png> <./mlops.png>]
+
+LaTeX Warning: Citation `ortools' on page 6 undefined on input line 312.
+
+
+LaTeX Warning: Citation `cpsatlp2023' on page 6 undefined on input line 312.
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 6 undefined on input line 332.
+
+
+[6]
+
+LaTeX Warning: Reference `fig:sequencia' on page 7 undefined on input line 342.
+
+
+
+LaTeX Warning: Reference `tab:endpoints' on page 7 undefined on input line 362.
+
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 373--373
+[]\OT1/ptm/m/n/10 API Ga-teway
+
+Underfull \hbox (badness 7963) in paragraph at lines 373--374
+[]\OT1/ptm/m/n/10 GET /dri-vers, /rou-
+
+Underfull \hbox (badness 10000) in paragraph at lines 373--374
+\OT1/ptm/m/n/10 tes, /oc-cur-ren-ces;
+
+Underfull \hbox (badness 1028) in paragraph at lines 374--377
+[]\OT1/ptm/m/n/10 Lista da-dos si-mu-la-dos; or-ques-tra percep[][]ao $\OMS/cms
+y/m/n/10 !$
+
+Underfull \hbox (badness 10000) in paragraph at lines 378--378
+[]\OT1/ptm/m/n/10 Perception
+
+Underfull \hbox (badness 1968) in paragraph at lines 378--378
+[]\OT1/ptm/m/n/10 POST /pre-dict, GET
+
+Underfull \hbox (badness 10000) in paragraph at lines 381--381
+[]\OT1/ptm/m/n/10 Allocation
+
+Underfull \hbox (badness 10000) in paragraph at lines 384--384
+[]\OT1/ptm/m/n/10 Explanation
+
+LaTeX Warning: Reference `sub:api' on page 7 undefined on input line 397.
+
+[7 <./sequencia.png>]
+
+LaTeX Warning: Reference `fig:dashboard' on page 8 undefined on input line 411.
+
+
+
+LaTeX Warning: Reference `sub:2' on page 8 undefined on input line 412.
+
+
+LaTeX Warning: Reference `fig:mapa' on page 8 undefined on input line 425.
+
+
+LaTeX Warning: Reference `fig:alocacao' on page 8 undefined on input line 438.
+
+
+LaTeX Warning: Reference `tab:cronograma' on page 8 undefined on input line 449
+.
+
+
+LaTeX Warning: Reference `fig:training-history' on page 8 undefined on input li
+ne 455.
+
+
+LaTeX Warning: Citation `drowsinessdataset2023' on page 8 undefined on input li
+ne 457.
+
+
+LaTeX Warning: Citation `driverbehavior2023' on page 8 undefined on input line 
+463.
+
+[8 <./dashboard.png (PNG copy)> <./mapa_ocorrencias.png (PNG copy)>]
+
+LaTeX Warning: Citation `statefarm2016' on page 9 undefined on input line 477.
+
+
+LaTeX Warning: Reference `fig:mapeamento-classes' on page 9 undefined on input 
+line 482.
+
+
+LaTeX Warning: Citation `drowsinessdataset2023' on page 9 undefined on input li
+ne 494.
+
+
+LaTeX Warning: Reference `fig:training-history' on page 9 undefined on input li
+ne 512.
+
+
+Underfull \vbox (badness 6380) has occurred while \output is active [9 <./paine
+l_alocacao.png (PNG copy)>]
+Underfull \hbox (badness 5771) in paragraph at lines 543--543
+[]\OT1/ptm/m/n/10 Dados sint[]eticos de ro-tas e restri[][]oes;
+
+Underfull \hbox (badness 4479) in paragraph at lines 544--544
+[]\OT1/ptm/m/n/10 Atribui[][]ao motorista-rota re-sol-vida ins-tan-ta-ne-a-
+
+Underfull \hbox (badness 10000) in paragraph at lines 547--547
+[]\OT1/ptm/m/n/10 Containeriza[][]ao (Doc-ker/Compose);
+
+LaTeX Warning: Reference `fig:dashboard' on page 10 undefined on input line 559
+.
+
+
+LaTeX Warning: Reference `fig:mapa' on page 10 undefined on input line 560.
+
+
+LaTeX Warning: Reference `fig:alocacao' on page 10 undefined on input line 560.
+
+
+
+LaTeX Warning: Citation `statefarm2016' on page 10 undefined on input line 569.
+
+
+
+LaTeX Warning: Reference `fig:training-history' on page 10 undefined on input l
+ine 573.
+
+
+LaTeX Warning: Reference `sub:detalhe-servicos' on page 10 undefined on input l
+ine 579.
+
+
+LaTeX Warning: Reference `fig:mapeamento-classes' on page 10 undefined on input
+ line 588.
+
+
+LaTeX Warning: Reference `sub:2' on page 10 undefined on input line 588.
+
+[10 <./mapeamento_classes.png (PNG copy)> <./training_history.png>]
+
+LaTeX Warning: Reference `fig:alocacao' on page 11 undefined on input line 593.
+
+
+
+LaTeX Warning: Citation `llama3herd2024' on page 11 undefined on input line 601
+.
+
+
+LaTeX Warning: Reference `fig:alocacao' on page 11 undefined on input line 607.
+
+
+
+LaTeX Warning: Reference `fig:sequencia' on page 11 undefined on input line 611
+.
+
+
+LaTeX Warning: Reference `sub:arquitetura' on page 11 undefined on input line 6
+13.
+
+
+LaTeX Warning: Reference `fig:seq' on page 11 undefined on input line 628.
+
+[11]
+
+LaTeX Warning: Reference `sec:avaliacao' on page 12 undefined on input line 643
+.
+
+
+LaTeX Warning: Citation `ortools' on page 12 undefined on input line 645.
+
+
+LaTeX Warning: Citation `martens2025xaistories' on page 12 undefined on input l
+ine 646.
+
+
+LaTeX Warning: Reference `fig:dashboard' on page 12 undefined on input line 647
+.
+
+
+LaTeX Warning: Reference `fig:mapa' on page 12 undefined on input line 647.
+
+
+LaTeX Warning: Reference `fig:alocacao' on page 12 undefined on input line 648.
+
+
+
+LaTeX Warning: Reference `sec:canvas' on page 12 undefined on input line 650.
+
+
+LaTeX Warning: Reference `tab:riscos' on page 12 undefined on input line 655.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 666--666
+[]\OT1/ptm/m/n/10 Dataset/dados
+
+Underfull \hbox (badness 10000) in paragraph at lines 666--666
+\OT1/ptm/m/n/10 sint[]eticos n[]ao re-
+
+Underfull \hbox (badness 10000) in paragraph at lines 670--670
+[]\OT1/ptm/m/n/10 Classificador com
+
+Underfull \hbox (badness 10000) in paragraph at lines 670--670
+\OT1/ptm/m/n/10 de-sem-pe-nho baixo
+
+Underfull \hbox (badness 1635) in paragraph at lines 670--670
+\OT1/ptm/m/n/10 em clas-ses ra-ras (so-
+
+Underfull \hbox (badness 10000) in paragraph at lines 671--671
+[]\OT1/ptm/m/n/10 Baixa
+
+Underfull \hbox (badness 10000) in paragraph at lines 671--671
+\OT1/ptm/m/n/10 (mi-ti-
+
+LaTeX Warning: Reference `sub:2' on page 12 undefined on input line 673.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 671--673
+[]\OT1/ptm/m/n/10 Mitigado com a base State Farm
+
+Underfull \hbox (badness 7256) in paragraph at lines 671--673
+\OT1/ptm/m/n/10 (\OT1/pcr/m/n/10 val[]accuracy = 0,88\OT1/ptm/m/n/10 ); classe 
+so-no-
+
+Underfull \hbox (badness 10000) in paragraph at lines 674--674
+[]\OT1/ptm/m/n/10 Prazo aper-tado para
+
+Underfull \hbox (badness 2744) in paragraph at lines 674--674
+\OT1/ptm/m/n/10 tr[]es m[]odulos in-te-gra-
+
+Overfull \hbox (10.79099pt too wide) in paragraph at lines 676--677
+[]\OT1/ptm/m/n/10 Confirmado
+
+Underfull \hbox (badness 10000) in paragraph at lines 676--677
+\OT1/ptm/m/n/10 (sem
+
+Underfull \hbox (badness 1769) in paragraph at lines 677--679
+\OT1/ptm/m/n/10 45s/explica[][]ao aceit[]avel para pai-nel di[]ario,
+
+Underfull \hbox (badness 10000) in paragraph at lines 680--680
+[]\OT1/ptm/m/n/10 Complexidade de
+
+Underfull \hbox (badness 3302) in paragraph at lines 680--680
+\OT1/ptm/m/n/10 integra[][]ao en-tre con-
+
+LaTeX Warning: Reference `sec:avaliacao' on page 12 undefined on input line 682
+.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 680--682
+[]\OT1/ptm/m/n/10 Docker Com-pose com con-tra-tos sim-ples
+
+LaTeX Warning: Reference `sec:2' on page 12 undefined on input line 683.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 683--683
+[]\OT1/ptm/m/n/10 Incumbentes
+
+Underfull \hbox (badness 10000) in paragraph at lines 683--683
+\OT1/ptm/m/n/10 (Se[][]ao []) in-te-gra-
+
+Underfull \hbox (badness 6944) in paragraph at lines 684--685
+[]\OT1/ptm/m/n/10 Monitorar con-cor-ren-tes; integra[][]ao di-reta
+
+LaTeX Warning: Reference `sec:2' on page 12 undefined on input line 696.
+
+
+LaTeX Warning: Reference `sec:avaliacao' on page 12 undefined on input line 700
+.
+
+
+LaTeX Warning: Reference `sub:2' on page 12 undefined on input line 702.
+
+
+LaTeX Warning: Reference `sub:1' on page 12 undefined on input line 704.
+
+[12 <./seq_dashboard.png>]
+
+LaTeX Warning: Reference `tab:canvas' on page 13 undefined on input line 725.
+
+
+Underfull \hbox (badness 3954) in paragraph at lines 738--741
+[]\OT1/ptm/m/n/10 Alocar mo-to-ris-tas a ro-tas au-to-ma-ti-ca-mente, con-si-de
+-rando o risco de
+
+Underfull \hbox (badness 10000) in paragraph at lines 757--757
+[]\OT1/ptm/m/n/10 Recursos e
+
+LaTeX Warning: Citation `kratzke2022observability' on page 13 undefined on inpu
+t line 763.
+
+
+LaTeX Warning: Citation `faseeha2025observability' on page 13 undefined on inpu
+t line 763.
+
+No file main.bbl.
+[13] [14] (./main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/h
+elvetic/uhvb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/ut
+mb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/loca
+l/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (14 pages, 1498245 bytes).
+Transcript written on main.log.
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+I couldn't open style file sbc.bst
+---line 109 of file main.aux
+ : \bibstyle{sbc
+ :              }
+I'm skipping whatever remains of this command
+I found no style file---while reading file main.aux
+(There were 2 error messages)

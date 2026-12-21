@@ -1,0 +1,63 @@
+@startuml mlops_en
+scale 1.5
+skinparam defaultFontSize 13
+skinparam rectangle {
+  BackgroundColor #F2F2F2
+  BorderColor #666666
+  RoundCorner 15
+}
+skinparam ArrowColor #333333
+skinparam titleFontSize 16
+title MLOps Pipeline - Driver Risk Classifier
+
+circle start
+
+package "Training (offline)" {
+  rectangle "Public image dataset\n(State Farm Distracted\nDriver Detection)" as base
+  rectangle "Preprocessing\n(resize 224x224,\nImageNet normalization)" as pre
+  rectangle "Transfer learning on\nMobileNetV2 (frozen features,\ntrains classifier)" as transfer
+  rectangle "Model training\n(train.py)" as train
+  rectangle "Parameter/metric logging\nin MLflow Tracking" as logmlflow
+  rectangle "Model registration\n(MLflow Model Registry)" as registry
+  rectangle "TorchScript export\n(model.pt)" as export
+
+  start -right-> base
+  base -right-> pre
+  pre -right-> transfer
+  transfer -right-> train
+  train -right-> logmlflow
+  logmlflow -right-> registry
+  registry -right-> export
+}
+
+circle anchor
+hide anchor
+
+package "Serving (online)" {
+  rectangle "Artifact deploy to\nPerception Service" as deploy
+  rectangle "API /predict\nreceives image" as api
+  rectangle "Inference\n(risk score + category)" as infer
+
+  deploy -right-> api
+  api -right-> infer
+}
+
+package "Observability" {
+  rectangle "Structured logs\nsent to Seq" as seqlog
+  rectangle "Experiment metrics\nqueryable in MLflow UI" as mlflowui
+
+  seqlog -right-> mlflowui
+}
+
+rectangle "Risk score consumed\nby the Allocation Service" as score
+circle stop
+
+base -down-> anchor
+anchor -right-> deploy
+export -down-> deploy
+infer -right-> seqlog
+infer -down-> score
+mlflowui ..> score
+score -right-> stop
+
+@enduml

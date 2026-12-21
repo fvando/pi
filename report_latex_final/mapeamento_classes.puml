@@ -1,0 +1,53 @@
+@startuml mapeamento
+scale 1.3
+skinparam defaultFontSize 13
+skinparam rectangle {
+  BackgroundColor #F2F2F2
+  BorderColor #666666
+  RoundCorner 12
+}
+skinparam ArrowColor #333333
+skinparam titleFontSize 16
+title Mapeamento das 10 classes da State Farm para as 3 classes de risco do projeto
+
+package "Base original: State Farm Distracted Driver Detection (10 classes)" {
+  rectangle "c0\nDireção segura" as c0
+  rectangle "c1\nTexto, mão direita" as c1
+  rectangle "c2\nCelular, mão direita" as c2
+  rectangle "c3\nTexto, mão esquerda" as c3
+  rectangle "c4\nCelular, mão esquerda" as c4
+  rectangle "c5\nMexendo no rádio" as c5
+  rectangle "c6\nBebendo" as c6
+  rectangle "c9\nConversando com passageiro" as c9
+  rectangle "c7\nMexendo no banco de trás" as c7 #FADBD8
+  rectangle "c8\nCabelo / maquiagem" as c8 #FADBD8
+}
+
+package "Classes de risco do projeto (3 classes)" {
+  rectangle "normal" as cls_normal #D5F5E3
+  rectangle "distraído" as distraido #FCF3CF
+  rectangle "sonolento\n(proxy aproximado)" as sonolento #F5B7B1
+}
+
+c0 --> cls_normal
+c1 --> distraido
+c2 --> distraido
+c3 --> distraido
+c4 --> distraido
+c5 --> distraido
+c6 --> distraido
+c9 --> distraido
+c7 -[#C0392B]-> sonolento
+c8 -[#C0392B]-> sonolento
+
+note right of sonolento
+  A base State Farm não possui uma
+  classe nativa de sonolência.
+  c7 e c8 foram usadas como
+  aproximação por envolverem desvio
+  prolongado da atenção da via --
+  limitação metodológica explícita
+  (ver Seção de Avaliação).
+end note
+
+@enduml

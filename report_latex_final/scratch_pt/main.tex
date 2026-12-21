@@ -1,0 +1,780 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+\usepackage{multirow}
+
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\sloppy
+
+\title{Aloca\c{c}\~ao de Motoristas a Rotas Orientada por Risco: Combinando Vis\~ao Computacional e Otimiza\c{c}\~ao Combinat\'oria}
+
+\author{Francisco Vando Carneiro Moreira\inst{1}}
+
+
+\address{Especializa\c{c}\~ao em Ci\^encia de Dados\\
+Universidade Tecnol\'ogica Federal do Paran\'a (UTFPR)
+  \email{franciscovando@alunos.utfpr.edu.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  This project proposes a decision-support system that combines a computer
+  vision classifier for driver risk (fatigue/distraction), a combinatorial
+  optimization model (OR-Tools CP-SAT) for driver-route assignment, and a
+  locally executed language model (Ollama) that explains the resulting
+  allocation in natural language to a fleet manager. The goal is to close a
+  gap identified in commercial driver-monitoring solutions, which detect and
+  score risk but do not integrate it directly into an explainable allocation
+  decision.
+\end{abstract}
+
+\begin{resumo}
+  A gestão de frotas de transporte enfrenta um desafio recorrente: decidir
+  qual motorista atende qual rota considerando o risco de fadiga ou
+  distração, fator que impacta custo, prazo e segurança. O mercado de
+  monitoramento de motorista já oferece soluções maduras de captação e
+  pontuação de risco por câmera, mas nenhuma delas integra esse escore
+  diretamente na decisão de alocação, que permanece manual ou baseada
+  apenas em critérios operacionais. Este projeto propõe, implementa e
+  avalia um sistema de apoio à decisão que fecha esse ciclo, combinando
+  três módulos: um classificador de risco do motorista baseado em visão
+  computacional (fadiga/distração), um modelo de otimização combinatória
+  (solver CP-SAT da biblioteca OR-Tools) para a alocação motorista-rota
+  considerando esse risco, e um modelo de linguagem executado localmente
+  (Ollama) que explica a alocação em linguagem natural para o gestor de
+  frota. A metodologia envolveu transfer learning sobre a MobileNetV2 para
+  o classificador, modelagem do problema de alocação como programação por
+  restrições, e integração dos três módulos em um protótipo
+  containerizado, testado de ponta a ponta. Como resultado, o
+  classificador atingiu acurácia de validação de 0,88 após seis execuções
+  de treino, o módulo de otimização resolve a alocação instantaneamente, e
+  a camada de explicação gera justificativas coerentes com latência
+  compatível com um painel de decisão diária, ainda que apoiada em um
+  proxy aproximado para a classe sonolento, limitação discutida no texto.
+\end{resumo}
+
+
+\section{Introdução}
+
+A gestão de frotas e motoristas é um desafio central em operações de
+logística. Decisões de alocação -- qual motorista atende qual rota --
+impactam diretamente custo, prazo e segurança, especialmente quando
+motoristas em condição de fadiga ou distração são designados a rotas
+longas, noturnas ou críticas \cite{elnabi2024fatigue}. Avanços recentes em
+visão computacional permitem monitorar o estado do motorista (fadiga,
+distração) em tempo real a partir de câmeras já presentes em muitos
+veículos comerciais \cite{sheikh2024roadsafety, elnabi2024fatigue}, mas
+esses sinais raramente são incorporados às decisões de planejamento e
+alocação de recursos, que seguem baseadas majoritariamente em critérios
+operacionais (disponibilidade, localização, custo)
+\cite{sidorov2021vrp}.
+
+Este projeto propõe um sistema de apoio à decisão composto por três
+módulos integrados: um classificador de risco baseado em redes neurais
+convolucionais (transfer learning sobre a arquitetura MobileNetV2
+\cite{sandler2018mobilenetv2}), consistente com a literatura recente de
+detecção de distração e fadiga \cite{sheikh2024roadsafety,
+elnabi2024fatigue}; um módulo de otimização combinatória (OR-Tools
+\cite{ortools}) que resolve o problema de atribuição motorista-rota --
+caso particular dos problemas de roteirização estudados na pesquisa
+operacional \cite{sidorov2021vrp} -- minimizando o risco agregado sujeito
+a restrições operacionais (distância, horário, criticidade da carga,
+risco máximo por rota); e um módulo de explicação baseado em um modelo
+de linguagem local via Ollama \cite{llama3herd2024}, que traduz a
+alocação em linguagem natural para o gestor, seguindo a literatura de IA
+explicável \cite{martens2025xaistories}.
+
+\subsection{Justificativa}
+\label{sub:justificativa}
+
+A motivação prática deste trabalho conecta-se à experiência profissional do
+autor na área de alocação de recursos e logística, e também à sua produção
+acadêmica prévia em otimização aplicada a transporte rodoviário
+\cite{moreira2025scheduling, moreira2024allocation}, que tratou,
+respectivamente, da programação de jornadas de motoristas sob regulação
+europeia e da minimização de custo na alocação de veículos em empresas de
+transporte rodoviário. Como discutido na Seção~\ref{sec:2}, as soluções
+comerciais de monitoramento de motorista pontuam o risco, mas não o
+integram diretamente à decisão de alocação, que permanece manual ou
+baseada apenas em critérios operacionais -- essa lacuna justifica a
+proposta de um sistema que una as duas camadas (percepção de risco e
+otimização da alocação) de forma explicável. O presente projeto estende
+essa linha de pesquisa ao incorporar um sinal de risco percebido por visão
+computacional como entrada do próprio modelo de otimização, e ao
+acrescentar uma camada de explicabilidade baseada em LLM.
+
+\subsection{Objetivos}
+\label{sub:objetivos}
+
+O objetivo geral deste trabalho é projetar e prototipar um sistema de apoio
+à decisão que aloque motoristas a rotas considerando o risco de
+fadiga/distração estimado por visão computacional, de forma explicável
+para o gestor de frota. Os objetivos específicos são:
+
+\begin{itemize}
+  \item treinar um classificador de risco do motorista (distração,
+  sonolência) a partir de imagens, usando transfer learning sobre a
+  arquitetura MobileNetV2 \cite{sandler2018mobilenetv2};
+  \item modelar e resolver o problema de atribuição motorista-rota como um
+  problema de otimização combinatória, via OR-Tools CP-SAT
+  \cite{ortools}, minimizando o risco agregado da operação sujeito a
+  restrições operacionais;
+  \item gerar explicações em linguagem natural para a alocação resultante,
+  por meio de um modelo de linguagem executado localmente
+  \cite{llama3herd2024}, seguindo a abordagem de IA explicável baseada em
+  narrativas \cite{martens2025xaistories};
+  \item integrar os três módulos (percepção, otimização, explicação) em um
+  protótipo demonstrável, containerizado e acessível por uma interface web.
+\end{itemize}
+
+O texto está organizado da seguinte forma: a Seção~\ref{sec:2} apresenta os
+principais concorrentes e a lacuna de mercado identificada; a
+Seção~\ref{sec:3} descreve a metodologia e o plano de trabalho; a
+Seção~\ref{sec:avaliacao} apresenta a avaliação e os resultados
+observados; a Seção~\ref{sec:4} sintetiza as contribuições e entregáveis
+do projeto; por fim, a Seção~\ref{sec:5} apresenta os riscos identificados
+e seu plano de mitigação.
+
+\section{Principais Concorrentes}
+\label{sec:2}
+
+O mercado de monitoramento de risco do motorista (\textit{Driver Monitoring
+Systems}) e de telemetria de vídeo para frotas é consolidado e conta com
+diversos fornecedores relevantes: Mobileye, com sua linha voltada a frotas
+que funde câmeras de estrada e de cabine para pontuação de motorista e
+identificação de pontos críticos; Seeing Machines, com o sistema Guardian,
+especializado em fadiga e distração por meio de câmera interna dedicada ao
+motorista; SmartDrive e Lytx, que combinam análise de vídeo de cabine e via
+com pontuação comportamental, a última com um módulo de coaching por IA
+(Lytx+, em parceria com a Geotab); Samsara, com dashcams providas de IA que
+emitem alertas em tempo real ao motorista e ao gestor; Netradyne, cujo
+sistema Driver\textperiodcentered i analisa o dia de condução completo e
+atribui uma pontuação (GreenZone Score) voltada ao reconhecimento de bons
+comportamentos; e Motive, que combina dashcam com um módulo de despacho
+(Fleet Dispatch), sem integração documentada entre o escore de risco e a
+decisão de alocação de rotas.
+
+A lacuna identificada é a seguinte: todas essas soluções são eficazes em
+\emph{captar e pontuar} o risco do motorista por meio de câmeras e
+inteligência artificial, e várias delas oferecem telemetria e ferramentas de
+despacho em paralelo. Nenhuma, contudo, integra esse escore de risco
+diretamente como entrada de um modelo de otimização combinatória que decide
+a alocação motorista-rota de forma explicável. Em geral, a pontuação de
+risco serve a propósitos de coaching, alertas em tempo real ou relatórios de
+compliance -- a decisão de qual motorista vai para qual rota permanece
+manual ou baseada em critérios puramente operacionais. O diferencial deste
+projeto é fechar esse ciclo: usar o score de risco como restrição/custo
+dentro do próprio problema de otimização \cite{ortools} e explicar a decisão
+resultante em linguagem natural para o gestor.
+
+\subsection{Trabalhos relacionados (literatura acadêmica)}
+\label{sub:trabalhos-relacionados}
+
+Além dos concorrentes comerciais, a literatura acadêmica recente
+endereça partes isoladas do problema proposto: redes convolucionais
+para detecção de distração e sonolência a partir de
+imagens~\cite{sheikh2024roadsafety, elnabi2024fatigue}; modelagem de
+problemas de roteirização e alocação de veículos sob critérios
+operacionais, sem sinais de risco comportamental~\cite{sidorov2021vrp};
+uso de LLMs para narrar decisões algorítmicas em linguagem
+natural~\cite{martens2025xaistories}, abordagem adotada aqui para a
+explicação, mas em domínio distinto; e práticas de observabilidade em
+microsserviços~\cite{kratzke2022observability,
+faseeha2025observability}, adotadas na camada de observabilidade deste
+projeto (Seq). A lacuna que permanece, e que este projeto busca
+preencher, é o elo direto entre percepção de risco visual, otimização
+da alocação e explicabilidade em linguagem natural, tratadas na
+literatura como problemas isolados.
+
+\section{Metodologia/Plano de Trabalho}
+\label{sec:3}
+
+\subsection{Ferramentas e tecnologias}
+\label{sub:1}
+
+\begin{itemize}
+  \item Python, PyTorch/torchvision, para o classificador de visão
+  computacional baseado em transfer learning sobre a MobileNetV2
+  \cite{sandler2018mobilenetv2};
+  \item Base pública State Farm Distracted Driver Detection
+  \cite{statefarm2016}, para o treinamento do classificador de risco, além
+  dos conjuntos públicos \textit{Driver Drowsiness Dataset}
+  \cite{drowsinessdataset2023} e \textit{Driver Behavior Dataset v1}
+  \cite{driverbehavior2023}, usados nas execuções iniciais de treino;
+  \item Google OR-Tools (solver CP-SAT) \cite{ortools, cpsatlp2023}, para o módulo de
+  otimização da alocação motorista-rota;
+  \item Ollama, para execução local do modelo de linguagem Llama 3.2
+  \cite{llama3herd2024}, responsável pela camada de explicação;
+  \item MLflow, para rastreamento de experimentos e registro de versões do
+  classificador de risco;
+  \item Seq, para observabilidade e logging estruturado dos serviços,
+  seguindo práticas de logging estruturado e correlação de eventos em
+  arquiteturas de microsserviços \cite{kratzke2022observability,
+  faseeha2025observability};
+  \item Docker e Docker Compose, para empacotar e orquestrar os módulos
+  (API de percepção, otimização, explicação, MLflow, Ollama e Seq);
+  \item React, para a interface web do gestor de frota (painel de alocação,
+  mapa de ocorrências de risco e visualizações).
+\end{itemize}
+
+\subsection{Arquitetura do sistema}
+\label{sub:arquitetura}
+
+A Figura~\ref{fig:arquitetura} apresenta a arquitetura do sistema,
+composta pelo frontend React, pelo API Gateway e pelos três módulos de
+backend (percepção, otimização e explicação), além da infraestrutura de
+apoio (MLflow, Ollama e Seq), todos orquestrados via Docker Compose.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{arquitetura.png}
+\caption{Arquitetura do sistema}
+\label{fig:arquitetura}
+\end{figure}
+
+A Figura~\ref{fig:mlops} ilustra o pipeline de MLOps do classificador de
+risco do motorista, cobrindo as etapas de treinamento offline (rastreadas
+via MLflow), o serving do modelo no Perception Service e a camada de
+observabilidade do pipeline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{mlops.png}
+\caption{Pipeline de MLOps do classificador de risco}
+\label{fig:mlops}
+\end{figure}
+
+\subsection{Detalhamento técnico dos serviços}
+\label{sub:detalhe-servicos}
+
+Esta subseção descreve, para cada um dos três módulos de backend, a
+lógica implementada internamente, de modo a tornar explícito o que ocorre
+``nos bastidores'' de cada chamada de API.
+
+\paragraph{Perception Service (percepção de risco).}
+O serviço expõe \texttt{POST /predict}, que recebe uma imagem do
+motorista e retorna um \texttt{riskScore} (0 a 1) e uma categoria de risco
+(\texttt{normal}, \texttt{distraído} ou \texttt{sonolento}). A MobileNetV2
+\cite{sandler2018mobilenetv2} foi escolhida como arquitetura de base por
+ser uma CNN leve, projetada para inferência eficiente em dispositivos
+com poucos recursos computacionais: usa convoluções separáveis em
+profundidade (\textit{depthwise separable convolutions}) e blocos
+residuais invertidos com \textit{bottlenecks} lineares, reduzindo
+drasticamente o número de parâmetros e operações de ponto flutuante em
+relação a CNNs tradicionais (como VGG ou ResNet) sem perda proporcional
+de acurácia em tarefas de classificação de imagens. Essa leveza é
+relevante para este projeto por dois motivos: (i) o Perception Service
+roda em CPU, sem GPU dedicada, no mesmo ambiente Docker que os demais
+serviços, e uma rede mais pesada aumentaria a latência de inferência;
+e (ii) o volume de dados de treino disponível neste trabalho (no
+máximo 2696 imagens, Seção~\ref{sub:2}) é pequeno para o padrão de
+visão computacional, tornando o uso de transfer learning sobre um
+modelo pré-treinado na ImageNet mais vantajoso do que treinar uma rede
+maior do zero. Internamente, a imagem é redimensionada para
+$224\times224$, normalizada com as estatísticas padrão da ImageNet e
+processada pela MobileNetV2 com as camadas convolucionais congeladas
+(\texttt{model.features}) e apenas a camada final de classificação
+(\texttt{model.classifier[1]}) treinada via transfer learning -- estratégia
+que reduz o custo de treinamento e o tamanho do conjunto de dados
+necessário, ao custo de menor capacidade de representação do que um
+fine-tuning completo; essa é também a limitação mais provável por trás
+da necessidade de um volume de dados maior (base State Farm) para
+atingir uma acurácia de validação consistente, observada na
+Seção~\ref{sec:avaliacao}. O treinamento usa otimizador Adam
+($\textrm{lr} = 0{,}001$) sobre os parâmetros da camada de classificação,
+\textit{batch size} de 16 e \textit{cross-entropy loss}; a divisão dos
+dados é feita por amostragem aleatória (80\% treino, 20\% validação,
+via \texttt{random\_split} do PyTorch) a cada execução, sem um conjunto de
+teste \textit{holdout} independente do conjunto de validação -- limitação
+explícita deste trabalho: a \texttt{val\_accuracy} reportada mede o
+desempenho do modelo nos próprios dados de validação usados durante o
+treino, não a capacidade de generalização a dados nunca vistos em nenhuma
+etapa, que permanece como avaliação futura necessária antes de um uso em
+produção. O \texttt{riskScore} é $1 - P(\textrm{normal})$,
+a probabilidade complementar da classe ``normal'' no \textit{softmax} da
+rede. Sem checkpoint treinado em \texttt{MODEL\_PATH} (antes do primeiro
+treinamento), o serviço cai para uma heurística determinística baseada no
+hash SHA-256 da imagem, apenas para manter a API funcional de ponta a
+ponta -- reportada explicitamente pelo \texttt{GET /status}
+(\texttt{mode: "heuristic"}), nunca como predição real, e substituída
+automaticamente pela CNN assim que um \texttt{model.pt} treinado é
+publicado no pipeline de MLOps (Figura~\ref{fig:mlops}).
+
+\paragraph{Allocation Service (otimização).}
+O serviço resolve, via \texttt{POST /allocate}, um problema de atribuição
+motorista-rota formulado como programação por restrições com o solver
+CP-SAT do Google OR-Tools \cite{ortools, cpsatlp2023}. Para cada par (motorista $i$,
+rota $j$) há uma variável binária $x_{ij} \in \{0,1\}$; as restrições
+garantem que cada motorista recebe exatamente uma rota
+($\sum_j x_{ij} = 1$) e cada rota recebe no máximo um motorista
+($\sum_i x_{ij} \leq 1$). O custo de cada par combina o
+\texttt{riskScore} do motorista, um peso de criticidade da rota ($1,0$
+baixa, $1,6$ média, $2,4$ alta) e um fator de distância normalizado
+(saturando em 500\,km), direcionando motoristas de maior risco a rotas
+menos críticas. A função objetivo minimiza a soma dos custos
+($\sum_{i,j} c_{ij} \cdot x_{ij}$), com limite de 5\,s de resolução. O
+risco agregado retornado é a média do risco das rotas alocadas. Uma
+limitação conhecida é assumir que o número de rotas é sempre
+$\geq$ o de motoristas -- caso contrário o solver retorna infactível,
+tratamento a evoluir futuramente.
+
+\paragraph{Explanation Service (explicação em linguagem natural).}
+O serviço expõe \texttt{POST /explain}, que recebe a alocação resolvida
+pelo Allocation Service e monta um prompt estruturado em português,
+instruindo o modelo a explicar por que cada motorista foi direcionado a
+cada rota, com instrução explícita de não inventar dados. O prompt é
+enviado ao Ollama (Llama 3.2 \cite{llama3herd2024}, local, via
+\texttt{/api/generate}) com timeout de 120\,s, compatível com a latência
+observada em CPU. Se o Ollama estiver indisponível ou retornar vazio, um
+\textit{fallback} determinístico identifica a alocação de maior risco
+residual e gera uma frase padronizada, garantindo que a camada de
+explicação nunca derrube o fluxo principal. Uma limitação observada é
+que o modelo, por ser de porte reduzido, ocasionalmente comete pequenos
+erros de coerência textual, evidenciando a necessidade de validação
+humana antes de decisões críticas.
+
+Tendo descrito a lógica interna de cada serviço, a Figura~\ref{fig:sequencia}
+sintetiza como eles se articulam em tempo de execução: o fluxo completo de
+requisições da operação central do sistema (\texttt{POST /allocate}), desde
+o clique do gestor de frota na interface até a composição final da resposta,
+passando pelo Allocation Service (otimização CP-SAT) e pelo Explanation
+Service (geração da narrativa via LLM).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{sequencia.png}
+\caption{Diagrama de sequência do fluxo de alocação}
+\label{fig:sequencia}
+\end{figure}
+
+\subsection{API e documentação OpenAPI/Swagger}
+\label{sub:api}
+
+Cada serviço FastAPI do sistema gera automaticamente sua documentação
+interativa no padrão OpenAPI/Swagger (acessível em \texttt{/docs} de cada
+serviço), permitindo inspecionar e testar os endpoints diretamente pelo
+navegador. A Tabela~\ref{tab:endpoints} resume os principais endpoints
+expostos, extraídos do schema OpenAPI de cada serviço em execução.
+
+\begin{table}[ht]
+\centering
+\caption{Principais endpoints da API (OpenAPI/Swagger)}
+\footnotesize
+\begin{tabular}{|p{2.3cm}|p{3.2cm}|p{7.2cm}|}
+\hline
+\textbf{Serviço} & \textbf{Método/Rota} & \textbf{Descrição} \\
+\hline
+API Gateway (9088) & GET /drivers, /routes, /occurrences; POST /allocate;
+GET /model-status & Lista dados simulados; orquestra percepção
+$\rightarrow$ otimização $\rightarrow$ explicação; status/métricas via
+MLflow \\
+\hline
+Perception (9001) & POST /predict, GET /status & Score/categoria de risco
+do motorista; status do modelo \\
+\hline
+Allocation (9002) & POST /allocate & Atribuição motorista-rota via
+OR-Tools CP-SAT \\
+\hline
+Explanation (9003) & POST /explain & Explicação em linguagem natural via
+LLM local (Ollama) \\
+\hline
+\end{tabular}
+\label{tab:endpoints}
+\end{table}
+
+\subsection{Protótipo funcional (frontend)}
+\label{sub:frontend}
+
+Para evidenciar que o sistema está de fato em funcionamento de ponta a
+ponta, e não apenas descrito em arquitetura, esta seção apresenta capturas
+de tela do protótipo em execução. O frontend React consome diretamente os
+endpoints da API Gateway (Seção~\ref{sub:api}) e exibe, em uma única tela,
+o estado dos motoristas monitorados, as ocorrências de risco, o status do
+modelo de percepção e o resultado da alocação otimizada com a explicação
+gerada pelo LLM.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{dashboard.png}
+\caption{Painel geral do frontend: motoristas monitorados, risco alto do
+dia, ocorrências dos últimos 7 dias e status do modelo de percepção
+(CNN treinada, versão 9, registrada no MLflow)}
+\label{fig:dashboard}
+\end{figure}
+
+A Figura~\ref{fig:dashboard} mostra o painel inicial, incluindo o card de
+status do modelo (Seção~\ref{sub:2}), que informa que a versão 9 do
+classificador de risco está ativa, com as métricas de treinamento
+(\texttt{train\_loss} e \texttt{val\_accuracy}) e um link direto para o
+registro no MLflow.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{mapa_ocorrencias.png}
+\caption{Mapa de ocorrências de risco geolocalizadas, com agrupamento por
+proximidade}
+\label{fig:mapa}
+\end{figure}
+
+A Figura~\ref{fig:mapa} apresenta o mapa de ocorrências de risco
+(componente \texttt{RiskMap}), que agrega e exibe geograficamente as
+ocorrências simuladas dos últimos 7 dias, permitindo à gestão da frota
+identificar regiões de maior concentração de risco.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{painel_alocacao.png}
+\caption{Lista de motoristas com nível de risco, alocação sugerida
+motorista-rota e explicação em linguagem natural gerada pelo LLM local}
+\label{fig:alocacao}
+\end{figure}
+
+Por fim, a Figura~\ref{fig:alocacao} mostra o resultado de uma chamada real
+ao fluxo \texttt{POST /allocate}: a lista de motoristas com seu nível de
+risco, a alocação motorista-rota sugerida pelo otimizador (com o risco
+agregado por rota) e a explicação gerada pelo serviço de \emph{explanation}
+via LLM local (Ollama), justificando em português a lógica da alocação
+para o gestor da frota.
+
+\subsection{Etapas do trabalho}
+\label{sub:2}
+
+Como o protótipo já está integrado e funcional de ponta a ponta no
+momento da redação deste relatório, a Tabela~\ref{tab:cronograma}
+apresenta as etapas executadas e o resultado concreto obtido em cada
+uma, em vez de um cronograma de planejamento futuro. O pipeline de
+treinamento do classificador de risco
+(módulo de percepção) foi executado ao todo 6 vezes ao longo do
+desenvolvimento, gerando 6 versões sucessivas no MLflow Model Registry
+(Figura~\ref{fig:training-history}), em três etapas de dados distintas.
+Nas 3 primeiras execuções, uma amostra reduzida (104 imagens) do conjunto
+público \textit{Driver Drowsiness Dataset} \cite{drowsinessdataset2023}
+cobriu apenas 2 das 3 classes de risco do projeto -- execuções repetidas
+nessa etapa serviram para estabilizar o próprio pipeline de treinamento
+(incluindo um ajuste de configuração de \textit{encoding} do ambiente de
+execução). Na 4\textsuperscript{a} execução, uma amostra maior (346
+imagens) do conjunto público \textit{Driver Behavior Dataset v1}
+\cite{driverbehavior2023}, que inclui explicitamente comportamentos de
+distração (uso de telefone, mensagens de texto, bebida ao volante) além
+de sonolência e direção normal, permitiu treinar o
+classificador com as 3 classes de risco do projeto (normal, distraído,
+sonolento) pela primeira vez, ainda que com poucas épocas (5). Na
+5\textsuperscript{a} execução, sobre o mesmo conjunto de 346 imagens mas
+com mais épocas de treinamento (15), a acurácia de validação melhorou de
+forma consistente, confirmando que mais épocas ajudam, mas evidenciando
+também que o volume de dados (346 imagens, ~115 por classe) permanecia
+pequeno demais para uma generalização robusta.
+
+Para endereçar essa limitação, a 6\textsuperscript{a} execução treinou o
+classificador sobre um subconjunto balanceado de 2696 imagens (cerca de
+900 por classe) extraído da base pública State Farm Distracted Driver
+Detection \cite{statefarm2016}, bem maior que as amostras anteriores.
+Essa base original
+possui 10 classes de comportamento ao volante (\texttt{c0} a
+\texttt{c9}), nenhuma delas rotulada como sonolência -- por isso, foi
+necessário um mapeamento explícito para as 3 classes de risco do
+projeto, ilustrado na Figura~\ref{fig:mapeamento-classes}: \texttt{c0}
+(direção segura) tornou-se \textbf{normal}, em um mapeamento direto;
+\texttt{c1} a \texttt{c6} e \texttt{c9} (uso de celular para texto e
+ligação, rádio, bebida e conversa com passageiro) tornaram-se
+\textbf{distraído}; e, na ausência de uma classe de sonolência na base
+original, \texttt{c7} e \texttt{c8} (mexer no banco de trás e
+cabelo/maquiagem) foram usadas como \emph{proxy aproximado} de
+\textbf{sonolento}, por envolverem desvio da atenção da via por período
+mais prolongado. Essa é uma limitação metodológica explícita, destacada
+visualmente na figura: o mapeamento para a classe sonolento não tem a
+mesma fidelidade semântica das demais classes, e um rótulo de
+sonolência real (por exemplo, do \textit{Driver Drowsiness Dataset}
+\cite{drowsinessdataset2023}, usado nas 3 primeiras execuções)
+seria preferível em uma validação mais rigorosa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{mapeamento_classes.png}
+\caption{Mapeamento das 10 classes originais da base State Farm
+(\texttt{c0} a \texttt{c9}) para as 3 classes de risco do projeto,
+destacando em vermelho o mapeamento por proxy aproximado usado para a
+classe sonolento, na ausência de um rótulo nativo de sonolência na base
+original}
+\label{fig:mapeamento-classes}
+\end{figure}
+
+Ainda assim, o volume de dados muito maior permitiu uma melhoria
+expressiva: a 6\textsuperscript{a} execução atingiu
+\texttt{val\_accuracy = 0,88} e \texttt{train\_loss = 0,43}, resultado
+consistente ao ser repetido (duas execuções adicionais sobre o mesmo
+conjunto, não exibidas na Figura~\ref{fig:training-history} por
+registrarem métricas equivalentes, confirmaram valores de
+\texttt{val\_accuracy} entre 0,86 e 0,88). O modelo resultante (versão 9
+no MLflow Model Registry) foi registrado e passou a ser servido
+automaticamente pelo Perception Service, substituindo as versões
+anteriores. Os módulos de otimização, explicação, integração via Docker
+e a interface web já estão implementados e funcionais de ponta a ponta.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{training_history.png}
+\caption{Evolução de \texttt{val\_accuracy} e \texttt{train\_loss} ao
+longo das 6 execuções de treino registradas no MLflow, destacando a
+transição do conjunto de 2 classes (versões 1--3) para o de 3 classes
+(versões 4--5) e, por fim, para o subconjunto balanceado da base State
+Farm (versão 6, 2696 imagens)}
+\label{fig:training-history}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Etapas executadas e resultado obtido}
+\footnotesize
+\begin{tabular}{|p{6.3cm}|p{7.3cm}|}
+\hline
+\textbf{Etapa} & \textbf{Resultado} \\
+\hline
+Levantamento/preparação da base de imagens & 104+346+2696 imagens, em 3
+etapas de dados (ver ressalva de mapeamento State Farm) \\ \hline
+Treinamento do classificador de risco (CNN) & val\_accuracy = 0,88 (base
+State Farm, 6 execuções de treino) \\ \hline
+Dados sintéticos de rotas e restrições; otimização (OR-Tools) &
+Atribuição motorista-rota resolvida instantaneamente (CP-SAT) \\ \hline
+Explicação via LLM local (Ollama); interface (React) & Explicações
+geradas em ~45\,s/alocação; painel web funcional \\ \hline
+Containerização (Docker/Compose); avaliação integrada do pipeline &
+Fluxo percepção $\rightarrow$ otimização $\rightarrow$ explicação
+validado de ponta a ponta \\
+\hline
+\end{tabular}
+\label{tab:cronograma}
+\end{table}
+
+\section{Avaliação e Resultados Observados}
+\label{sec:avaliacao}
+
+Esta seção consolida, em números concretos, o que foi efetivamente medido
+durante os testes do protótipo em execução (Figuras~\ref{fig:dashboard},
+\ref{fig:mapa} e \ref{fig:alocacao}), distinguindo o que já está validado
+do que permanece como trabalho futuro.
+
+\begin{itemize}
+  \item \textbf{Classificador de risco (Perception Service):} modelo
+  MobileNetV2 com transfer learning, exportado via TorchScript
+  (\texttt{model.pt}), atualmente na versão 9 no MLflow Model Registry,
+  treinada sobre um subconjunto balanceado de 2696 imagens (cerca de 900
+  por classe) da base pública State Farm Distracted Driver Detection
+  \cite{statefarm2016}, cobrindo as 3 classes de risco do projeto
+  (normal, distraído, sonolento), com \texttt{train\_loss = 0,43} e
+  \texttt{val\_accuracy = 0,88} após 15 épocas de treinamento (otimizador
+  Adam, $\textrm{lr}=0{,}001$, \textit{batch size} 16). A
+  Figura~\ref{fig:training-history} mostra a evolução dessas métricas: migrar
+  de 346 para 2696 imagens (execuções 5 para 6) elevou a acurácia de
+  validação de 0,61 para 0,88, confirmando que o volume de dados era o
+  principal fator limitante, mais do que o número de épocas. É importante
+  distinguir o que essa métrica mede: como a divisão treino/validação
+  (80\%/20\%) é feita por amostragem aleatória do mesmo conjunto de dados
+  a cada execução (Seção~\ref{sub:detalhe-servicos}), sem um conjunto de
+  teste \textit{holdout} totalmente independente, \texttt{val\_accuracy}
+  reflete o desempenho de validação durante o treino, não necessariamente
+  a capacidade de generalização do modelo a dados de uma distribuição
+  diferente (por exemplo, câmeras, iluminação ou motoristas não
+  representados na base State Farm). Avaliar a generalização em um
+  conjunto de teste holdout genuíno, e idealmente em dados externos à
+  base pública, é um passo necessário antes de uso em produção. A ressalva
+  metodológica sobre o mapeamento de classes (proxy aproximado para
+  sonolento, Figura~\ref{fig:mapeamento-classes} na Seção~\ref{sub:2})
+  permanece válida. Validação com rótulos reais de sonolência e com a
+  base completa (cerca de 22 mil imagens) permanece como trabalho
+  futuro.
+  \item \textbf{Otimização (Allocation Service):} testado com o cenário de
+  5 motoristas e 5 rotas exibido na Figura~\ref{fig:alocacao}, o solver
+  CP-SAT resolve a atribuição de forma instantânea (bem abaixo do limite de
+  5\,s configurado), mesmo sendo um problema combinatório cuja complexidade
+  cresce com o número de motoristas e rotas; para frotas de maior porte, o
+  comportamento do tempo de resolução ainda não foi caracterizado e é um
+  ponto de avaliação futura.
+  \item \textbf{Explicação em linguagem natural (Explanation Service):} em
+  teste no ambiente de desenvolvimento (CPU, sem GPU dedicada, modelo Llama
+  3.2 3B \cite{llama3herd2024}), a geração de cada explicação levou cerca de
+  45 segundos -- latência compatível com um painel de decisão diária, não
+  com um caso de uso em tempo real. A explicação gerada reflete
+  corretamente a lógica geral da alocação (priorizar motoristas de maior
+  risco para rotas menos críticas), mas, por se tratar de um modelo de
+  porte reduzido, foi observada ao menos uma inconsistência textual na
+  comparação de valores numéricos entre rotas (Figura~\ref{fig:alocacao}),
+  reforçando a necessidade de validação humana da narrativa antes de uso em
+  decisões críticas.
+  \item \textbf{Integração ponta a ponta:} o fluxo completo
+  \texttt{POST /allocate} (Figura~\ref{fig:sequencia}) foi exercitado com
+  sucesso de forma manual repetidas vezes durante o desenvolvimento,
+  confirmando que a arquitetura descrita na Seção~\ref{sub:arquitetura}
+  está de fato implementada, não apenas projetada; uma suíte de testes
+  automatizados de ponta a ponta ainda não foi implementada e é um
+  próximo passo natural.
+  \item \textbf{Observabilidade (Seq):} os quatro serviços de backend
+  enviam logs estruturados ao Seq via um handler HTTP dedicado
+  (\texttt{seq\_logging.py}), publicando cada evento em formato CLEF,
+  identificado pelo campo \texttt{Service}. Foram criados
+  programaticamente, via API do Seq, cinco \emph{Signals} (filtros por
+  serviço, mais um agregando erros) e um \emph{Dashboard} operacional
+  (``Fleet Allocation - Operational View''), com painéis de volume de
+  eventos, erros, chamadas HTTP internas (\texttt{httpx}) e atividade ao
+  longo do tempo dos serviços de percepção e explicação -- útil para
+  visualizar os picos de latência do LLM local já discutidos. Isso torna
+  o pipeline auditável e monitorável em tempo real, não apenas logado em
+  texto no console. A Figura~\ref{fig:seq} mostra o dashboard em
+  execução, já populado com eventos reais.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{seq_dashboard.png}
+\caption{Dashboard de observabilidade no Seq (``Fleet Allocation -
+Operational View''), com eventos reais dos quatro serviços de backend}
+\label{fig:seq}
+\end{figure}
+
+\section{Contribuições e Entregáveis}
+\label{sec:4}
+
+Com base nos resultados da Seção~\ref{sec:avaliacao}, os entregáveis são:
+o classificador de risco, já substituindo a heurística inicial; o módulo
+de otimização (OR-Tools CP-SAT \cite{ortools}), validado end-to-end; a
+camada de explicação via LLM local (Ollama) \cite{martens2025xaistories};
+e o protótipo funcional (Figuras~\ref{fig:dashboard}, \ref{fig:mapa} e
+\ref{fig:alocacao}), containerizado, com potencial de aplicação em
+logística com infraestrutura de monitoramento já existente (Canvas,
+Apêndice~\ref{sec:canvas}).
+
+\section{Riscos e Plano de Mitigação}
+\label{sec:5}
+
+A Tabela~\ref{tab:riscos} apresenta os riscos identificados para o projeto e
+o respectivo plano de mitigação.
+
+\begin{table}[ht]
+\centering
+\caption{Riscos e plano de mitigação}
+\footnotesize
+\begin{tabular}{|p{3.3cm}|p{1.3cm}|p{1.2cm}|p{6.6cm}|}
+\hline
+\textbf{Risco} & \textbf{Prob.} & \textbf{Imp.} & \textbf{Mitigação} \\
+\hline
+Dataset/dados sintéticos não refletirem o cenário real & Alta & Médio &
+Explicitar que é prova de conceito; basear distribuições em
+literatura/benchmarks conhecidos; discutir caminho para dados reais \\
+\hline
+Classificador com desempenho baixo em classes raras (sonolência severa) &
+Baixa (mitigado) & Médio & Mitigado com a base State Farm
+(\texttt{val\_accuracy = 0,88}); classe sonolento ainda usa proxy
+aproximado (Seção~\ref{sub:2}), a substituir por rótulos reais \\ \hline
+Prazo apertado para três módulos integrados & Alta & Alto & Priorizar
+funcionamento end-to-end simples de cada módulo antes de refinar \\ \hline
+Ollama sem desempenho aceitável no hardware disponível & Confirmado (sem
+GPU) & Médio & Modelo pequeno (Llama 3.2 3B); latência de ~45s/explicação
+aceitável para painel diário, com timeouts ajustados; revisitar com GPU
+se evoluir para tempo real \\ \hline
+Complexidade de integração entre containers & Média & Baixo & Docker
+Compose com contratos simples (REST/JSON); logging estruturado no Seq já
+validado (Seção~\ref{sec:avaliacao}) \\ \hline
+Incumbentes (Seção~\ref{sec:2}) integrarem risco à alocação & Baixa & Alto
+& Monitorar concorrentes; integração direta ainda é diferencial \\
+\hline
+\end{tabular}
+\label{tab:riscos}
+\end{table}
+
+\section{Conclusão}
+\label{sec:conclusao}
+
+Este projeto demonstrou, em um protótipo funcional de ponta a ponta, que é
+viável fechar o ciclo entre percepção de risco do motorista e decisão de
+alocação motorista-rota -- lacuna identificada no mercado de monitoramento
+de risco (Seção~\ref{sec:2}), no qual o escore de risco permanece isolado
+em alertas e relatórios de compliance, sem integração direta com o
+planejamento operacional. O classificador de risco, o módulo de otimização
+via CP-SAT e a camada de explicação em linguagem natural foram integrados e
+testados em conjunto, com resultados mensurados (Seção~\ref{sec:avaliacao})
+que confirmam a viabilidade técnica da proposta, ainda que com limitações
+explícitas: o proxy aproximado para a classe sonolento (Seção~\ref{sub:2})
+e a ausência, até o momento, de um conjunto de teste holdout independente
+do conjunto de validação (Seção~\ref{sub:1}) -- ambas apontadas como
+trabalho futuro. O diferencial do projeto em relação aos concorrentes
+comerciais permanece válido: nenhuma solução identificada integra o escore
+de risco diretamente como entrada de um modelo de otimização de alocação,
+o que caracteriza este trabalho como uma contribuição real e ainda não
+coberta pelo mercado.
+
+\section{Links}
+
+\begin{itemize}
+    \item Link para o vídeo da apresentação: \url{https://youtu.be/PLACEHOLDER}
+
+    \item Link para os dados do projeto piloto (códigos, bases de dados): \url{https://github.com/PLACEHOLDER/fleet-risk-allocation}
+
+\end{itemize}
+
+\appendix
+
+\section{Canvas (Business Model Canvas)}
+\label{sec:canvas}
+
+A Tabela~\ref{tab:canvas} apresenta o Business Model Canvas do projeto,
+sintetizando proposta de valor, segmentos de clientes e demais blocos do
+modelo de negócio proposto.
+
+\begin{table}[ht]
+\centering
+\caption{Business Model Canvas do projeto}
+\footnotesize
+\begin{tabular}{|p{2.6cm}|p{11.0cm}|}
+\hline
+\textbf{Bloco} & \textbf{Conteúdo} \\
+\hline
+Proposta de Valor &
+Alocar motoristas a rotas automaticamente, considerando o risco de
+fadiga/distração estimado por visão computacional, com a decisão
+explicada em linguagem natural ao gestor -- processo auditável, não uma
+``caixa-preta''. \\ \hline
+Segmentos de Clientes &
+Empresas de transporte/logística com frotas médias/grandes que já
+possuem (ou implantam) câmeras voltadas ao motorista; gestores de frota;
+cliente-piloto inicial: a própria Ottimizia ou um de seus clientes. \\
+\hline
+Canais e Relacionamento &
+Venda direta/consultiva a empresas de logística (B2B); integração como
+módulo adicional em plataformas de gestão de frota (parcerias com
+fornecedores de telemetria/câmeras); suporte técnico dedicado na
+implantação e acompanhamento periódico de risco agregado como prova de
+valor. \\ \hline
+Fontes de Receita &
+Licenciamento por assinatura (SaaS) por veículo/motorista monitorado ao
+mês; camada premium de customização; possível taxa de implantação
+inicial. \\ \hline
+Recursos e Atividades-Chave &
+Modelo de visão computacional versionado (MLflow), motor de otimização
+(OR-Tools) e LLM local (Ollama), evitando dependência de APIs externas e
+riscos de privacidade; treinamento contínuo do classificador, manutenção
+do motor de alocação, validação das explicações do LLM e observabilidade
+do pipeline (Seq) \cite{kratzke2022observability,
+faseeha2025observability}. \\ \hline
+Parcerias-Chave &
+Fornecedores de câmeras/telemetria (fonte das imagens); empresas de
+logística para dados reais (substituindo a base pública); parcerias
+acadêmicas (UTFPR). \\ \hline
+Estrutura de Custos &
+Infraestrutura de hospedagem (ou on-premises, via Docker); custo
+computacional de treinamento/re-treinamento do modelo; manutenção e
+evolução do software; suporte ao cliente. \\
+\hline
+\end{tabular}
+\label{tab:canvas}
+\end{table}
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\end{document}

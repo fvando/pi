@@ -1,0 +1,63 @@
+@startuml mlops
+scale 1.5
+skinparam defaultFontSize 13
+skinparam rectangle {
+  BackgroundColor #F2F2F2
+  BorderColor #666666
+  RoundCorner 15
+}
+skinparam ArrowColor #333333
+skinparam titleFontSize 16
+title Pipeline de MLOps - Classificador de Risco do Motorista
+
+circle start
+
+package "Treinamento (offline)" {
+  rectangle "Base pública de imagens\n(State Farm Distracted\nDriver Detection)" as base
+  rectangle "Pré-processamento\n(resize 224x224,\nnormalização ImageNet)" as pre
+  rectangle "Transfer learning sobre\nMobileNetV2 (congela features,\ntreina classificador)" as transfer
+  rectangle "Treinamento do modelo\n(train.py)" as train
+  rectangle "Log de parâmetros e métricas\nno MLflow Tracking" as logmlflow
+  rectangle "Registro do modelo\n(MLflow Model Registry)" as registry
+  rectangle "Exportação TorchScript\n(model.pt)" as export
+
+  start -right-> base
+  base -right-> pre
+  pre -right-> transfer
+  transfer -right-> train
+  train -right-> logmlflow
+  logmlflow -right-> registry
+  registry -right-> export
+}
+
+circle anchor
+hide anchor
+
+package "Serving (online)" {
+  rectangle "Deploy do artefato\nno Perception Service" as deploy
+  rectangle "API /predict\nrecebe imagem" as api
+  rectangle "Inferência\n(score de risco + categoria)" as infer
+
+  deploy -right-> api
+  api -right-> infer
+}
+
+package "Observabilidade" {
+  rectangle "Logs estruturados\nenviados ao Seq" as seqlog
+  rectangle "Métricas de experimentos\nconsultáveis no MLflow UI" as mlflowui
+
+  seqlog -right-> mlflowui
+}
+
+rectangle "Score de risco consumido\npelo Allocation Service" as score
+circle stop
+
+base -down-> anchor
+anchor -right-> deploy
+export -down-> deploy
+infer -right-> seqlog
+infer -down-> score
+mlflowui ..> score
+score -right-> stop
+
+@enduml
